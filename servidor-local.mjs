@@ -1,5 +1,4 @@
-// Servidor local do site da Marcenaria São Lucas (sem dependências).
-// Fica sempre ligado em http://localhost:8988 pelo atalho na pasta Inicializar do Windows.
+// Servidor local do site (sem dependências). Porta padrão 8988; este site usa PORT=8990 (.claude/launch.json).
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';

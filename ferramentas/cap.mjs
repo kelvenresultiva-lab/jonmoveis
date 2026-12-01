@@ -3,8 +3,8 @@ import { spawn } from 'node:child_process';
 import { writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const [,, out, url = 'http://localhost:8988/'] = process.argv;
-const perfil = mkdtempSync(join(tmpdir(), 'slcap-'));
+const [,, out, url = 'http://localhost:8990/'] = process.argv;
+const perfil = mkdtempSync(join(tmpdir(), 'jmcap-'));
 const ch = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',
   ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--remote-debugging-port=9333', '--user-data-dir=' + perfil, 'about:blank'], { stdio: 'ignore' });
 const espera = ms => new Promise(r => setTimeout(r, ms));
