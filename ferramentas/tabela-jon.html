@@ -1,0 +1,37 @@
+<!doctype html>
+<!-- Tabela comparativa da seção "Veja por que escolher" (mesmo desenho do Frame-48-1 do modelo, 2386x914).
+     Gerar a imagem: node ferramentas/tabela.mjs  (com o servidor local ligado na 8990) -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;src:url("../assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-montserrat-mod-o78wu/montserrat-normal-latin__q99aae1fe.woff2") format("woff2")}
+html,body{margin:0;padding:0;background:#f2f2f2}
+table{width:2386px;height:914px;border-collapse:collapse;table-layout:fixed;background:#f2f2f2;font-family:Montserrat,sans-serif;color:#161412}
+td,th{border:2px solid #d4d4d4;height:126px;padding:0;box-sizing:border-box}
+th{font-weight:600;font-size:41px;text-align:center}
+td:first-child{font-weight:600;font-size:39px;padding-left:28px;text-align:left}
+td{text-align:center}
+td:first-child{text-align:left!important}
+col.a{width:787px}col.b{width:522px}col.c{width:554px}col.d{width:523px}
+svg{width:50px;height:50px;vertical-align:middle}
+.s path{stroke:#2bb52d}.n path{stroke:#e4161b}
+tr:first-child th{height:130px}
+</style></head><body>
+<table>
+<colgroup><col class="a"><col class="b"><col class="c"><col class="d"></colgroup>
+<tr><th></th><th>Móveis prontos</th><th>Marcenaria comum</th><th>Jon Móveis</th></tr>
+<tbody id="linhas"></tbody>
+</table>
+<script>
+const S='<svg class="s" viewBox="0 0 50 50"><path d="M3 26l13 13L47 8" fill="none" stroke-width="3.2"/></svg>';
+const N='<svg class="n" viewBox="0 0 50 50"><path d="M3 3l44 44M47 3L3 47" fill="none" stroke-width="3.2"/></svg>';
+const linhas=[
+  ['Móvel no tamanho exato do espaço',0,1,1],
+  ['Projeto e layout do ambiente',0,0,1],
+  ['Consultoria de design de interiores',0,0,1],
+  ['Fábrica própria com tecnologia',1,0,1],
+  ['Entrega rápida',1,0,1],
+  ['Iluminação, espelhos e vidros',0,0,1],
+];
+document.getElementById('linhas').innerHTML=linhas.map(([t,...v])=>`<tr><td>${t}</td>${v.map(x=>`<td>${x?S:N}</td>`).join('')}</tr>`).join('');
+</script>
+</body></html>

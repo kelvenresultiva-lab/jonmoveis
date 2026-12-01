@@ -31,15 +31,7 @@ const FUNDO = '#11100e';
   for (const [nome, foto] of Object.entries(dq)) await salva(sharp(F(foto)).resize(680), nome + '.webp');
   // foto do destaque dos diferenciais (fábrica)
   await salva(sharp(F('fabrica_03')).resize(600, 580, { fit: 'cover' }), 'dif-fabrica.webp');
-  // faixa "Da nossa fábrica, direto para a sua casa": fábrica | peças em produção | ambiente entregue (881x337, em 2x)
-  {
-    const W = 1762, H = 674, G = 10, w = Math.floor((W - 2 * G) / 3);
-    const fotos = ['fabrica_04', 'fabrica_08', 'quarto-casal_01'];
-    const pos = ['centre', 'centre', 'centre'];
-    const partes = await Promise.all(fotos.map((f, i) => sharp(F(f)).resize(w, H, { fit: 'cover', position: pos[i] }).toBuffer()));
-    await salva(sharp({ create: { width: W, height: H, channels: 3, background: '#ffffff' } })
-      .composite(partes.map((p, i) => ({ input: p, left: i * (w + G), top: 0 }))), 'faixa-fabrica.webp', 80);
-  }
+  // tabela comparativa da seção "Veja por que escolher": gerada à parte por ferramentas/tabela.mjs
   // favicon
   fs.writeFileSync(path.join(OUT, 'icone.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#161412"/><g transform="translate(4 4)" fill="#d9b27c"><path d="M3 3h28v6H9v22H3z"/><rect x="12" y="12" width="25" height="25" fill="none" stroke="#d9b27c" stroke-width="3"/><rect x="17" y="17" width="15" height="15" opacity=".55"/></g></svg>');
   console.log('icone.svg');

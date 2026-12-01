@@ -233,12 +233,12 @@ button('7ac22c42', 'Quero um orçamento');
 
 // ---------- 4. faixa "Veja por que escolher" (48c5f8e7) ----------
 list('4a619f50', ['Veja por que escolher a Jon Móveis']);
-heading('5515ecaf', `Da nossa fábrica, ${D('direto para a sua casa')}`);
+heading('5515ecaf', `Móveis planejados com projeto, ${D('fábrica própria e agilidade')}`);
 button('9ca2f20', 'Quero um orçamento');
-// a imagem do modelo (tabela do Faiol) dá lugar a uma faixa de fotos da fábrica e de projetos entregues (img/jon/faixa-fabrica.webp, 881x337)
+// tabela comparativa no mesmo desenho da do modelo (Frame-48-1), com o conteúdo da Jon: ferramentas/tabela-jon.html -> img/jon/tabela-comparativa.webp
 W('33e1a146').find('picture source').remove();
-W('33e1a146').find('img').attr('src', 'img/jon/faixa-fabrica.webp').removeAttr('srcset').removeAttr('sizes')
-  .attr('alt', 'Fábrica da Jon Móveis em Contagem/MG e móveis planejados entregues').attr('width', '881').attr('height', '337').attr('loading', 'lazy');
+W('33e1a146').find('img').attr('src', 'img/jon/tabela-comparativa.webp').removeAttr('srcset').removeAttr('sizes')
+  .attr('alt', 'Comparativo: móveis prontos, marcenaria comum e Jon Móveis');
 
 // ---------- 5. formulário -> WhatsApp (seção removida mais abaixo) ----------
 list('73ca378d', ['Tenha seu orçamento agora mesmo!']);
@@ -1286,24 +1286,11 @@ $('head').append('<style id="sl-porque-espaco">html body .elementor-element.elem
 // seções antigas do Elementor que ficavam só escondidas (hero, ambientes e "escolha"): saem do HTML
 for (const id of ['71ee35da', '5acfb064', '621dcdd']) remove(id);
 $('head').append(`<style id="jm-ajustes">
-/* hero no computador: díptico de fotos na metade direita, texto à esquerda sobre o preto */
-@media (min-width:768px){
-  html body .sl-hero.sl-hero-noite::before{background:linear-gradient(90deg,rgba(12,11,10,.97) 0%,rgba(12,11,10,.9) 36%,rgba(12,11,10,.35) 50%,rgba(12,11,10,.12) 64%,rgba(12,11,10,.22) 100%),linear-gradient(0deg,rgba(12,11,10,.6) 0%,rgba(12,11,10,0) 34%)}
-}
-@media (min-width:768px) and (max-width:1100px){
-  html body .sl-hero.sl-hero-noite::before{background:linear-gradient(90deg,rgba(12,11,10,.94) 0%,rgba(12,11,10,.8) 45%,rgba(12,11,10,.45) 75%,rgba(12,11,10,.25) 100%)}
-}
-/* celular: o quarto à meia-luz aparece embaixo, o texto fica no alto sobre a parede escura */
-@media (max-width:767px){
-  html body .sl-hero.sl-hero-noite::before{background:linear-gradient(180deg,rgba(12,11,10,.86) 0%,rgba(12,11,10,.7) 42%,rgba(12,11,10,.15) 66%,rgba(12,11,10,0) 80%)}
-}
 /* destaque dos diferenciais: foto da fábrica inteira num quadro arredondado (no lugar do recorte) */
 html body .sl-dif-foto::before{display:none}
 html body .sl-dif-foto-corte{clip-path:none;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px rgba(22,20,18,.22)}
 html body .sl-dif-foto img{inset:0;left:0;transform:none;width:100%;height:100%;object-fit:cover}
 @media (max-width:767px){html body .sl-dif-foto-corte{border-radius:16px}html body .sl-dif-foto img{height:100%}}
-/* ícones dos cards: círculo preto com o ícone dourado */
-html body .sl-dif-ico{background:linear-gradient(180deg,#2b2723,#161412);color:#e2c08f;box-shadow:0 6px 16px rgba(22,20,18,.28)}
 /* o degradê dourado é recortado no texto: sem folga em cima, o acento do "Ó" (Jon Móveis) sumia */
 html body .degrade,html body .degrade2{padding-top:.22em}
 .jm-nowrap{white-space:nowrap}
