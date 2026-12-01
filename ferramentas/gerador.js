@@ -1,0 +1,1270 @@
+// v3: design original do modelo (todas as imagens e elementos), trocando só textos, logo e contatos.
+const cheerio = require('cheerio'), fs = require('fs'), path = require('path');
+const root = process.argv[2];
+const $ = cheerio.load(fs.readFileSync(path.join(root, 'index.faiol.html'), 'utf8'), { decodeEntities: false });
+
+const WA_NUM = '5531997815050';
+const wa = (msg = 'Olá! Vim pelo site e gostaria de um orçamento.') => `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+const MAPS = 'https://www.google.com/maps/place/Marcenaria+S%C3%A3o+Lucas/@-19.9117553,-44.0782951,17z/data=!3m1!4b1!4m6!3m5!1s0xa695c2a949ed67:0x647cec535ab4c46b!8m2!3d-19.9117553!4d-44.0782951!16s%2Fg%2F11s78f795j';
+
+const W = id => { const w = $(`[data-id="${id}"]`); if (!w.length) throw new Error('não achei ' + id); return w; };
+const D = s => `<span class="degrade">${s}</span>`;
+const heading = (id, html) => W(id).find('.elementor-heading-title').html(html);
+const list = (id, items) => {
+  const lis = W(id).find('.elementor-icon-list-item');
+  if (items.length > lis.length) throw new Error('lista curta ' + id);
+  lis.each((i, li) => { if (i < items.length) $(li).find('.elementor-icon-list-text').text(items[i]); else $(li).remove(); });
+};
+const text = (id, html) => { const w = W(id); const c = w.find('.elementor-widget-container'); (c.length ? c : w).html(html); };
+const button = (id, label, href = wa()) => {
+  const a = W(id).find('a.elementor-button');
+  a.attr('href', href).attr('target', '_blank').attr('rel', 'noopener');
+  a.find('.elementor-button-text').text(label);
+};
+const remove = id => W(id).remove();
+
+// imagens do modelo que não tinham vindo no download (baixadas depois do faiol.com)
+$('img').each((i, im) => {
+  const s = $(im).attr('src') || '';
+  for (const f of ['2026/01/Rectangle-409301.webp', '2025/10/Frame-39-3.png'])
+    if (s === 'https://faiol.com/wp-content/uploads/' + f) $(im).attr('src', 'assets/faiol.com/wp-content/uploads/' + f).removeAttr('srcset');
+});
+
+// ---------- meta ----------
+const desc = 'Marcenaria São Lucas: indústria e comércio de móveis de alto padrão em Contagem/MG. Salas de jantar, mesas, cadeiras, camas, sofás e poltronas com qualidade, tradição e exclusividade há 25 anos.';
+$('title').text('Marcenaria São Lucas | Móveis de alto padrão em Contagem/MG');
+$('meta[name="description"]').attr('content', desc);
+$('meta[property="og:title"]').attr('content', 'Marcenaria São Lucas | Móveis de alto padrão em Contagem/MG');
+$('meta[property="og:description"]').attr('content', desc);
+$('meta[property="og:site_name"]').attr('content', 'Marcenaria São Lucas');
+$('meta[property="og:url"], meta[property^="og:image"], meta[name^="twitter:"], meta[property^="article:"]').remove();
+// (01/12) prévia do link (WhatsApp, redes): a hero mobile dentro de um celular, 1200x630
+{
+  const SITE = 'https://marcenariasaolucas.vercel.app/', OG = SITE + 'img/og-hero-mobile.jpg?v=1';
+  $('head').append(`
+<meta property="og:url" content="${SITE}">
+<meta property="og:image" content="${OG}">
+<meta property="og:image:secure_url" content="${OG}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Página inicial da Marcenaria São Lucas no celular">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${OG}">
+`);
+}
+$('script[type="application/ld+json"]').remove();
+$('link[rel="icon"], link[rel="apple-touch-icon"], meta[name="msapplication-TileImage"]').remove();
+$('head').append('\n<link rel="icon" href="img/logo/logo-icone.svg" type="image/svg+xml">\n');
+$('input[name="referer_title"]').attr('value', 'Marcenaria São Lucas');
+
+// ---------- logo ----------
+for (const id of ['d9ff268', '1fee3ffa']) {
+  const im = W(id).find('img');
+  W(id).find('picture source').remove();
+  im.attr('src', 'img/logo/logo-horizontal-claro.svg').attr('alt', 'Marcenaria São Lucas')
+    .removeAttr('srcset').removeAttr('sizes').attr('style', 'height:auto;');
+}
+
+// ---------- 0. hero ----------
+list('2d38c11f', ['Indústria e comércio de móveis em Contagem/MG']);
+heading('786dd502', `Móveis de alto padrão com ${D('qualidade')}, tradição e ${D('exclusividade')}`);
+text('6b6e1b3e', '<p><strong>Fabricação própria</strong> e um <strong>showroom</strong> com salas de jantar, mesas, cadeiras, camas, sofás e poltronas. Há <strong>25 anos</strong> levando <strong>acabamento impecável</strong> e <strong>preço justo</strong> para a sua casa.</p>');
+button('44e06da8', 'Falar no WhatsApp');
+
+// hero em faixa cheia (sem card), como a referência enviada: foto da mesa à direita esmaecendo
+// para o creme à esquerda, texto alinhado à esquerda. Selos, faixa "Indústria..." e a imagem da direita saem.
+W('1d2abbb4').prepend('<div class="sl-hero-fundo" aria-hidden="true"></div>');
+$('head').append(`<style id="sl-hero-fundo">
+.elementor-element.elementor-element-71ee35da{padding:0!important;margin:0!important;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px}
+.elementor-element.elementor-element-71ee35da > .e-con-inner{padding:0!important;margin:0!important;max-width:none!important;width:100%!important}
+.elementor-element.elementor-element-1d2abbb4{
+  margin:0!important;border-radius:0!important;border:0!important;box-shadow:none!important;
+  width:100%!important;max-width:none!important;background:#f9f6f3!important;
+  position:relative;overflow:hidden;min-height:min(88vh,52vw);justify-content:flex-start!important;padding:0!important}
+.sl-hero-fundo{position:absolute;top:0;right:0;bottom:0;width:64%;z-index:0;pointer-events:none;
+  background:url("img/hero-sala-jantar.webp") 72% center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 22%,#000 45%);
+          mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.55) 22%,#000 45%)}
+.elementor-element.elementor-element-1d2abbb4 > .elementor-element{position:relative;z-index:1}
+.elementor-element.elementor-element-2d38c11f,
+.elementor-element.elementor-element-547bad85,
+.elementor-element.elementor-element-2f9f242a,
+.elementor-element.elementor-element-2e8fbd70{display:none!important}
+@media (min-width:1025px){
+  .elementor-element.elementor-element-618f448f{display:none!important}
+  .elementor-element.elementor-element-1e0a8afb{width:min(52vw,860px)!important;max-width:none!important;padding:6vh 0 6vh 7.5vw!important}
+  .elementor-element.elementor-element-1e0a8afb > .elementor-element{max-width:100%!important}
+  .elementor-element.elementor-element-786dd502{width:100%!important}
+}
+/* tablet/celular: a foto fica no alto, esmaecendo para o creme onde começa o texto */
+@media (max-width:1024px){
+  .elementor-element.elementor-element-1d2abbb4{min-height:0}
+  .sl-hero-fundo{width:100%;bottom:auto;height:max(400px,min(78vw,520px));background:linear-gradient(180deg,rgba(249,246,243,.92) 0,rgba(249,246,243,0) 110px),url("img/hero-sala-jantar.webp") 68% center/cover no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,#000 42%,transparent 78%);
+            mask-image:linear-gradient(180deg,#000 42%,transparent 78%)}
+  .elementor-element.elementor-element-618f448f{min-height:max(300px,min(62vw,420px));justify-content:flex-start}
+  .elementor-element.elementor-element-1e0a8afb{padding:0 22px 44px!important}
+}
+</style>
+`);
+
+// ---------- hero em tela cheia (layout no estilo do modelo dalmina.net) ----------
+// Foto ocupando a tela toda, sombreada à esquerda, texto branco à esquerda, linha com losango,
+// dois botões em pílula e um selo redondo à direita. O hero antigo do Elementor fica escondido.
+W('71ee35da').removeAttr('id').attr('style', 'display:none!important');
+{
+  const icoWa = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>';
+  const icoSeta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>';
+  const selo = `<svg class="sl-selo" viewBox="0 0 240 240" role="img" aria-label="25 anos de tradição - Marcenaria São Lucas">
+    <defs>
+      <path id="sl-selo-cima" d="M38 120a82 82 0 0 1 164 0"/>
+      <path id="sl-selo-baixo" d="M30 120a90 90 0 0 0 180 0"/>
+    </defs>
+    <circle cx="120" cy="120" r="114" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="120" cy="120" r="104" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+    <circle cx="120" cy="120" r="66" fill="none" stroke="currentColor" stroke-width=".8" opacity=".7"/>
+    <text font-family="Montserrat,sans-serif" font-size="12.5" font-weight="600" letter-spacing="3.2" fill="currentColor"><textPath href="#sl-selo-cima" startOffset="50%" text-anchor="middle">MARCENARIA SÃO LUCAS</textPath></text>
+    <text font-family="Montserrat,sans-serif" font-size="12.5" font-weight="600" letter-spacing="3.2" fill="currentColor"><textPath href="#sl-selo-baixo" startOffset="50%" text-anchor="middle">CONTAGEM • MG</textPath></text>
+    <text x="120" y="88" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" letter-spacing="2.5" fill="#e2c08f">HÁ MAIS DE</text>
+    <text x="120" y="138" text-anchor="middle" font-family="'Royal Castle',Georgia,serif" font-size="54" fill="currentColor">25</text>
+    <text x="120" y="160" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="600" letter-spacing="2.6" fill="currentColor">ANOS DE</text>
+    <text x="120" y="174" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" font-weight="600" letter-spacing="2.6" fill="currentColor">TRADIÇÃO</text>
+    <circle cx="26" cy="120" r="3" fill="#e2c08f"/><circle cx="214" cy="120" r="3" fill="#e2c08f"/>
+  </svg>`;
+  W('71ee35da').before(`
+<section class="sl-hero" id="inicio" aria-label="Apresentação">
+  <div class="sl-hero-in">
+    <div class="sl-hero-txt">
+      <h1>Móveis de alto padrão com <span>qualidade</span>, tradição e <span>exclusividade</span></h1>
+      <div class="sl-hero-linha" aria-hidden="true"><i></i></div>
+      <p><strong>Fabricação própria</strong> e um <strong>showroom</strong> com salas de jantar, mesas, cadeiras, camas, sofás e poltronas. Há <strong>25 anos</strong> levando <strong>acabamento impecável</strong> e <strong>preço justo</strong> para a sua casa.</p>
+      <div class="sl-hero-btns">
+        <a class="sl-hbtn sl-hbtn-cheio" href="${wa()}" target="_blank" rel="noopener">Falar no WhatsApp ${icoWa}</a>
+        <a class="sl-hbtn sl-hbtn-contorno" href="#ambientes">Ver ambientes ${icoSeta}</a>
+      </div>
+    </div>
+    ${selo}
+  </div>
+</section>`);
+}
+$('head').append(`<style id="sl-hero-tela-cheia">
+/* o cabeçalho fica transparente por cima da foto e ganha o fundo vinho ao rolar */
+html body{padding-top:0!important}
+/* vidro fosco vinho (como o cabeçalho do modelo): translúcido com desfoque do que está atrás */
+/* no topo: transparente sobre a foto; o vidro vinho aparece só depois de rolar */
+html body .sl-header{background:transparent}
+html body .sl-header.sl-rolou{background:radial-gradient(ellipse 45% 260% at 0% 0%,rgba(122,26,32,.55),transparent 70%),rgba(28,5,7,.94);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+html body .sl-header:has(.sl-nav.sl-aberto){background:#3a0a0e}
+.sl-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;color:#fff;
+  background:#1a0507 url("img/hero-sala-jantar.webp") 62% center/cover no-repeat}
+.sl-hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,4,6,.88) 0%,rgba(18,4,6,.66) 34%,rgba(18,4,6,.18) 66%,rgba(18,4,6,0) 100%),
+             linear-gradient(0deg,rgba(18,4,6,.55) 0%,rgba(18,4,6,0) 32%)}
+.sl-hero-in{position:relative;z-index:1;width:100%;max-width:1320px;margin:0 auto;padding:130px 4vw 120px;
+  display:flex;align-items:center;justify-content:space-between;gap:48px}
+.sl-hero-txt{max-width:640px}
+.sl-hero h1{margin:0;font-family:"Royal Castle",Georgia,serif;font-weight:400;text-transform:uppercase;color:#fff;
+  font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:.01em;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.sl-hero h1 span{color:#e2c08f}
+.sl-hero-linha{position:relative;width:190px;height:1px;margin:28px 0;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
+.sl-hero-linha i{position:absolute;left:50%;top:50%;width:9px;height:9px;background:#c9a46a;transform:translate(-50%,-50%) rotate(45deg)}
+.sl-hero p{margin:0;max-width:540px;font-family:Montserrat,sans-serif;font-size:17px;line-height:1.65;color:rgba(255,255,255,.88)}
+.sl-hero p strong{color:#fff;font-weight:700}
+.sl-hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.sl-hbtn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;text-decoration:none;
+  font-family:Montserrat,sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.sl-hbtn svg{width:19px;height:19px;flex-shrink:0}
+.sl-hbtn-cheio{background:linear-gradient(180deg,#8e1f27,#6a141a);color:#fff;box-shadow:0 10px 26px rgba(70,10,14,.45);border:1px solid rgba(226,192,143,.35)}
+.sl-hbtn-cheio:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(70,10,14,.55)}
+.sl-hbtn-contorno{color:#fff;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.04)}
+.sl-hbtn-contorno:hover{background:#fff;color:#4f1015}
+.sl-selo{width:230px;height:auto;flex-shrink:0;color:#fff;align-self:flex-end;margin:0 2vw -10px 0;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+@media (max-width:1024px){
+  .sl-selo{width:170px}
+  .sl-hero-in{padding:120px 5vw 110px}
+}
+@media (max-width:767px){
+  .sl-hero{align-items:flex-end;background-position:64% center}
+  .sl-hero::before{background:linear-gradient(180deg,rgba(18,4,6,.45) 0%,rgba(18,4,6,.35) 28%,rgba(18,4,6,.82) 58%,rgba(18,4,6,.94) 100%)}
+  .sl-hero-in{flex-direction:column;align-items:stretch;gap:0;padding:110px 22px 96px}
+  .sl-hero h1{font-size:clamp(25px,7vw,30px)}
+  .sl-hero-linha{margin:22px 0}
+  .sl-hero p{font-size:15.5px}
+  .sl-hero-btns{flex-direction:column;align-items:stretch;margin-top:28px}
+  .sl-hbtn{justify-content:center}
+  .sl-selo{order:-1;align-self:flex-start;width:104px;margin:0 0 22px}
+}
+</style>
+`);
+
+// ---------- 1. ambientes ----------
+list('6ef798d8', ['Ambientes de alto padrão']);
+heading('8ae7292', `Inspire-se para ${D('mobiliar sua casa')}`);
+['4c1da37', '60da10a', '93048a5', '6835447', '2aa385e', 'cd11dac', '66e1672', '8da7a64']
+  .forEach((id, i) => list(id, [`Ambiente ${String(i + 1).padStart(2, '0')}`]));
+
+// ---------- 2. compromisso ----------
+list('3bbbb11b', ['Compromisso São Lucas']);
+heading('7f5ddd2c', `${D('Qualidade e tradição ')} para você e sua família`);
+heading('4bcbd447', `Para ${D('você ')}`);
+list('61dd36bb', ['Móveis de fabricação própria', 'Acabamento impecável em cada peça', 'Preço justo, direto de quem fabrica', 'Variedade de modelos no showroom', 'Atendimento atencioso do início ao fim']);
+heading('3bde9df5', `Para seu ${D('arquiteto ')}`);
+list('51d2e3b2', ['Indústria própria em Contagem/MG', 'Linha completa: salas, quartos e estofados', 'Peças pensadas para durar', '25 anos de tradição no mercado']);
+
+// ---------- 3. escolha a São Lucas ----------
+list('7c87a8ba', ['A escolha certa para você!']);
+heading('2724b11e', `Escolha a ${D('São Lucas ')} e você terá…`);
+heading('15eef23f', `Preço justo, ${D('direto da fábrica')}`);
+text('55de13d8', '<p>Como produzimos os nossos móveis, você compra <strong>direto de quem fabrica</strong>. Isso significa móveis de alto padrão com um <strong>custo-benefício</strong> que os nossos clientes fazem questão de elogiar.</p>');
+heading('350fe13f', `${D('Alto padrão de qualidade ')} em cada detalhe`);
+text('3b660fe3', '<p>Da madeira aos tecidos e ao acabamento, cada peça é feita para unir <strong>beleza, conforto e durabilidade</strong> no dia a dia da sua casa.</p>');
+heading('3fbc53e4', `${D('25 anos ')} de tradição`);
+text('587ddda1', '<p>São mais de duas décadas mobiliando casas em Contagem e região. Temos clientes que <strong>compram com a gente há mais de dez anos</strong> e continuam voltando.</p>');
+heading('34878a70', `Um ${D('showroom completo ')} para você conhecer`);
+text('6400fc02', '<p>Venha ver, tocar e experimentar: salas de jantar, mesas, cadeiras, camas, sofás e poltronas expostos na nossa loja no <strong>bairro Arcádia, em Contagem/MG</strong>.</p>');
+heading('1a070a93', `Atendimento ${D('atencioso e próximo')}`);
+text('54138a9f', '<p>Nossa equipe ajuda você a escolher o móvel certo para o seu espaço, com a <strong>atenção e a cordialidade</strong> que os clientes destacam nas avaliações.</p>');
+button('7ac22c42', 'Quero um orçamento');
+
+// ---------- 4. faixa ----------
+list('4a619f50', ['Veja por que escolher a Marcenaria São Lucas']);
+heading('5515ecaf', `Móveis de alto padrão com preço justo, ${D('direto de quem fabrica')}`);
+button('9ca2f20', 'Quero um orçamento');
+
+// ---------- 5. formulário -> WhatsApp ----------
+list('73ca378d', ['Tenha seu orçamento agora mesmo!']);
+heading('50950ef1', `Solicite seu ${D('orçamento')} sem compromisso`);
+text('2a9a5151', '<p>Conte para a gente qual móvel você procura e receba o atendimento de um consultor <strong>direto no WhatsApp</strong>.</p>');
+remove('9681c5d');
+const form = W('60e87fe').find('form');
+form.attr('data-sl-whatsapp', WA_NUM).removeAttr('action');
+const sel = form.find('select');
+form.find(`label[for="${sel.attr('id')}"]`).text('O que você procura?');
+sel.html(['Selecione sua resposta', 'Sala de jantar', 'Mesa', 'Cadeiras', 'Cama / quarto', 'Sofá ou poltrona', 'Outro móvel'].map(o => `<option value="${o}">${o}</option>`).join(''));
+form.find('button[type="submit"]').removeAttr('disabled').removeAttr('id');
+
+// ---------- 6. ----------
+list('675004dc', ['Avaliação dos clientes']);
+heading('73e7c77', `Nota ${D('4,7')} no Google`);
+text('4d09c8db', '<p>Com <strong>20 avaliações no Google</strong>, nossos clientes destacam o atendimento, o custo-benefício e o <strong>acabamento impecável</strong> dos nossos móveis.</p>');
+
+// ---------- 7. showroom ----------
+list('146430ca', ['Venha nos visitar']);
+heading('429722a9', `Conheça nosso ${D('showroom ')}em Contagem`);
+text('7575e185', '<p>Ver os móveis de perto faz toda a diferença. Na nossa loja você confere o acabamento, experimenta o conforto das cadeiras e sofás e recebe a orientação da nossa equipe.</p><p><strong>Aníbal Macedo, 730 – Arcádia, Contagem/MG</strong></p>');
+button('3232dfff', 'Como chegar', MAPS);
+
+// ---------- 8. depoimentos ----------
+list('75accf5', ['Depoimentos de clientes']);
+heading('6bbf1770', `Quem compra na São Lucas, ${D('recomenda')}`);
+button('4cad72be', 'Quero um orçamento');
+
+// ---------- 9. localização ----------
+heading('3ecf18ff', 'Estamos em <span class="degrade2">Contagem/MG</span>');
+text('22e7d159', '<p>A <strong>Marcenaria São Lucas</strong> é indústria e comércio de móveis de alto padrão. Há 25 anos o nosso compromisso é levar <strong>qualidade, tradição e exclusividade</strong> para a sua casa.</p><p>Aníbal Macedo, 730 – Arcádia<br>Contagem/MG – CEP 32041-370<br>Telefone: <a href="tel:+553133967138">(31) 3396-7138</a></p>');
+button('d5026b', 'Como chegar', MAPS);
+list('52def9cc', ['Loja no bairro Arcádia, em Contagem/MG']);
+
+// ---------- 10. FAQ (as 7 perguntas do modelo) ----------
+list('5ff71d13', ['Tire suas dúvidas agora mesmo!']);
+const faq = [
+  ['69bf16dd', '3aba3eee', 'Vocês fabricam os próprios móveis?', '<p>Sim! A São Lucas é indústria e comércio de móveis: produzimos as nossas peças com foco em qualidade, durabilidade e acabamento de alto padrão.</p>'],
+  ['66e85e35', '28a14fba', 'Que tipos de móveis vocês têm?', '<p>Salas de jantar, mesas, cadeiras, camas, sofás, poltronas e guarda-roupas, entre outros. Veja mais modelos no nosso Instagram <a href="https://www.instagram.com/marcenariasaolucas/" target="_blank" rel="noopener">@marcenariasaolucas</a>.</p>'],
+  ['1b2b91d5', '1f75fbcb', 'Posso ver os móveis pessoalmente antes de comprar?', '<p>Pode e recomendamos! Nosso showroom fica na Aníbal Macedo, 730, bairro Arcádia, em Contagem/MG.</p>'],
+  ['1c519767', 'f3ebc47', 'Como faço um orçamento?', '<p>É só chamar a gente no WhatsApp ou preencher o formulário desta página. Um consultor vai entender o que você procura e passar os valores.</p>'],
+  ['4c43fbbd', '6b9b373a', 'Vocês entregam na minha cidade?', '<p>Fale com a nossa equipe pelo WhatsApp e informe o seu endereço para consultarmos a entrega na sua região.</p>'],
+  ['5700b792', '326acd94', 'Vocês atendem arquitetos e designers?', '<p>Sim! Fale com a nossa equipe pelo WhatsApp para conversarmos sobre o seu projeto.</p>'],
+  ['37665ab1', '2c7d20af', 'Como entro em contato com a loja?', '<p>Pelo WhatsApp <a href="' + wa() + '" target="_blank" rel="noopener">(31) 99781-5050</a>, pelo telefone <a href="tel:+553133967138">(31) 3396-7138</a> ou visitando o nosso showroom em Contagem/MG.</p>'],
+];
+faq.forEach(([aid, tid, q, a], i) => { W(aid).find('.e-n-accordion-item-title-text').first().text(`0${i + 1} | ${q}`); text(tid, a); });
+
+// ---------- 11/12 ----------
+list('46678153', ['Não fique com dúvidas']);
+heading('686203af', `Ainda tem dúvidas de que a ${D('Marcenaria São Lucas ')}é a melhor escolha?`);
+text('32c65cb', '<p>Clique no botão abaixo e fale agora com um de nossos consultores. Tire suas dúvidas e receba um atendimento personalizado para a sua casa.</p>');
+button('20d4eb94', 'Falar no WhatsApp');
+text('202016a8', '<p>Copyright © 2026 Marcenaria São Lucas. Todos os direitos reservados.</p>');
+remove('c5a9c6c');
+
+// ---------- cabeçalho ----------
+const ancoras = { '5acfb064': 'ambientes', '621dcdd': 'diferenciais', '4a93f1af': 'orcamento', '3855ae2f': 'depoimentos', '3d9f8460': 'localizacao', '7c6c04db': 'duvidas' };
+for (const [id, nome] of Object.entries(ancoras)) W(id).attr('id', nome);
+// o id "inicio" agora fica na seção .sl-hero nova
+// a logo sai do hero: agora ela fica no cabeçalho
+W('d9ff268').attr('style', 'display:none!important');
+// faixa de logos de condomínios/prefeituras da Faiol: removida a pedido do usuário
+remove('3cf7dd6f');
+// seção "A escolha certa para você": fundo vinho no lugar do azul do modelo
+$('head').append('<style id="sl-escolha-vinho">.elementor-element.elementor-element-621dcdd:not(.elementor-motion-effects-element-type-background), .elementor-element.elementor-element-621dcdd > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-image:linear-gradient(180deg,#2a080b 0%,#4f1015 100%)!important;background-color:#2a080b!important}</style>');
+// caixa do formulário "Fale com um consultor": vinho no lugar do azul do modelo
+$('head').append('<style id="sl-form-vinho">.elementor-element.elementor-element-5ef8ee9:not(.elementor-motion-effects-element-type-background){background-color:#2a080b!important;background-image:linear-gradient(180deg,#2a080b 0%,#4f1015 100%)!important}.elementor-element-5ef8ee9 [type=submit],.elementor-element-5ef8ee9 button{color:#2a080b!important}</style>');
+// card do orçamento todo branco (o original sumia em transparência no canto direito) - pedido em 01/12
+$("head").append("<style id=\"sl-orc-card-branco\">.elementor-element.elementor-element-51553620:not(.elementor-motion-effects-element-type-background){background-color:#fff!important;background-image:none!important}</style>");
+// "Tenha seu orçamento agora mesmo": degradê vinho por cima da foto de fundo, igual ao do hero (pedido em 01/12)
+$("head").append("<style id=\"sl-orc-foto-vinho\">.elementor-element.elementor-element-4a93f1af:not(.elementor-motion-effects-element-type-background){background-image:linear-gradient(90deg,rgba(38,6,8,.9) 0%,rgba(38,6,8,.78) 35%,rgba(38,6,8,.55) 70%,rgba(38,6,8,.4) 100%),linear-gradient(0deg,rgba(38,6,8,.45) 0%,rgba(38,6,8,0) 35%),url(\"assets/faiol.com/wp-content/uploads/2026/01/Frame-22-2-scaled-1.webp\")!important}@media (max-width:767px){.elementor-element.elementor-element-4a93f1af:not(.elementor-motion-effects-element-type-background){background-image:linear-gradient(180deg,rgba(38,6,8,.75) 0%,rgba(38,6,8,.5) 45%,rgba(38,6,8,.2) 75%,rgba(38,6,8,.45) 100%),url(\"assets/faiol.com/wp-content/uploads/2026/01/Frame-22-2-scaled-1.webp\")!important}}</style>");
+// card "Estamos em Contagem/MG": vinho translúcido no lugar do azul do modelo
+$('head').append('<style id="sl-contagem-vinho">.elementor-element.elementor-element-648d144f:not(.elementor-motion-effects-element-type-background){background-color:transparent!important;background-image:linear-gradient(180deg,rgba(42,8,11,.92) 0%,rgba(79,16,21,.92) 100%)!important}.elementor-element-648d144f a[href^="tel:"]{color:#e2c08f;text-decoration:none;font-weight:600}.elementor-element-648d144f a[href^="tel:"]:hover{text-decoration:underline}</style>');
+$('head').append('<style id="sl-sem-logos">/* sem a faixa de logos, sobrava um vão entre os ambientes e o "Compromisso" */.elementor-element-4536a33c{margin-top:-45px}@media (max-width:767px){.elementor-element-4536a33c{margin-top:-60px}}</style>');
+W('1fee3ffa').attr('style', 'display:none!important');
+const menu = [['#ambientes', 'Ambientes'], ['#diferenciais', 'Diferenciais'], ['#depoimentos', 'Depoimentos'], ['#localizacao', 'Localização'], ['#duvidas', 'Dúvidas']];
+$('body').prepend(`
+<header class="sl-header" id="sl-header">
+  <div class="sl-header-in">
+    <a class="sl-header-logo" href="#inicio" aria-label="Marcenaria São Lucas - início"><img src="img/logo/logo-nome-marcenaria-cima.svg" alt="Marcenaria São Lucas" width="381" height="92"></a>
+    <nav class="sl-nav" id="sl-nav" aria-label="Menu principal">
+      ${menu.map(([h, t]) => `<a href="${h}">${t}</a>`).join('\n      ')}
+      <a class="sl-nav-orc" href="${wa()}" target="_blank" rel="noopener">Orçamento</a>
+    </nav>
+    <a class="sl-header-cta" href="${wa()}" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.8-.5z"/></svg>
+      <span>Fale conosco</span>
+    </a>
+    <button class="sl-burger" id="sl-burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sl-nav"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<style id="sl-header-css">
+html{scroll-behavior:smooth}
+[id="inicio"],[id="ambientes"],[id="diferenciais"],[id="orcamento"],[id="depoimentos"],[id="localizacao"],[id="duvidas"]{scroll-margin-top:84px}
+body{padding-top:84px!important}
+.sl-header{position:fixed;top:0;left:0;right:0;z-index:1000;background:#2a080b linear-gradient(180deg,#2a080b 0%,#4f1015 100%);
+  border-bottom:0;transition:background .25s;font-family:Montserrat,sans-serif}
+.sl-header.sl-rolou{box-shadow:none}
+.sl-header-in{max-width:1320px;margin:0 auto;height:84px;padding:0 4vw;display:flex;align-items:center;gap:32px}
+.sl-header-logo{display:flex;align-items:center;flex-shrink:0}
+.sl-header-logo img{height:40px;width:auto;display:block}
+.sl-nav{display:flex;align-items:center;gap:30px;margin-left:auto}
+.sl-nav a{color:#f5efe6;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;position:relative;padding:6px 0}
+.sl-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:#c9a46a;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.sl-nav a:hover::after,.sl-nav a.sl-ativo::after{transform:scaleX(1)}
+.sl-nav .sl-nav-orc{display:none}
+.sl-header-cta{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;padding:12px 22px;border-radius:999px;text-decoration:none;
+  background:linear-gradient(90deg,#d9b27c,#f3dcb8);color:#0d2235;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 6px 18px rgba(201,164,106,.35);transition:transform .2s,box-shadow .2s}
+.sl-header-cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(201,164,106,.45)}
+.sl-header-cta svg{width:20px;height:20px}
+.sl-burger{display:none;margin-left:8px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:10px;flex-direction:column;justify-content:space-between}
+.sl-burger span{display:block;height:2px;background:#f5efe6;border-radius:2px;transition:transform .25s,opacity .25s}
+.sl-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(10px) rotate(45deg)}
+.sl-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.sl-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-10px) rotate(-45deg)}
+@media (max-width:1100px){ .sl-nav{gap:20px} .sl-nav a{font-size:13px} }
+@media (max-width:1024px){
+  body{padding-top:72px!important}
+  .sl-header-in{height:72px;gap:12px}
+  .sl-header-logo img{height:33px}
+  .sl-burger{display:flex}
+  .sl-header-cta{margin-left:auto;padding:10px 14px}
+  .sl-nav{position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 6vw 20px;
+    background:#2a080b linear-gradient(180deg,#2a080b 0%,#4f1015 100%);box-shadow:0 18px 30px rgba(35,5,8,.35);display:none}
+  .sl-nav.sl-aberto{display:flex}
+  .sl-nav a{padding:16px 0;border-bottom:1px solid rgba(245,239,230,.1);font-size:15px}
+  .sl-nav a::after{display:none}
+  .sl-nav .sl-nav-orc{display:block;color:#e2c08f;border-bottom:0}
+  [id="inicio"],[id="ambientes"],[id="diferenciais"],[id="orcamento"],[id="depoimentos"],[id="localizacao"],[id="duvidas"]{scroll-margin-top:72px}
+}
+@media (max-width:520px){
+  .sl-header-cta span{display:none}
+  .sl-header-cta{width:44px;height:44px;padding:0;justify-content:center}
+  .sl-header-logo img{height:30px}
+}
+</style>
+`);
+
+// ---------- faixas cruzadas (letreiro) logo abaixo do hero ----------
+const ICONE = '<svg class="sl-fx-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7H7zM6 10h12v3H6zM7 13v8M17 13v8M7 17h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+const frases = [['Móveis de ', 'alto padrão'], ['', '25 anos', ' de tradição'], ['', 'Fabricação', ' própria'], ['', 'Showroom', ' em Contagem'], ['Nota ', '4,7', ' no Google'], ['Acabamento ', 'impecável']];
+const item = ([a, b, c = '']) => `<span class="sl-fx-item">${a}<b>${b}</b>${c}</span>${ICONE}`;
+const trilha = (lista) => { const um = lista.map(item).join(''); return `<div class="sl-fx-trilha">${um}${um}${um}${um}</div>`; };
+W('71ee35da').after(`
+<div class="sl-faixas" aria-label="Móveis de alto padrão, 25 anos de tradição, fabricação própria, showroom em Contagem, nota 4,7 no Google, acabamento impecável">
+  <div class="sl-faixa sl-faixa-tras" aria-hidden="true">${trilha([...frases].reverse())}</div>
+  <div class="sl-faixa sl-faixa-frente" aria-hidden="true">${trilha(frases)}</div>
+</div>
+<style id="sl-faixas-css">
+/* altura zero: as faixas ficam sobre a divisa entre o hero e a seção seguinte, sem ocupar espaço */
+.sl-faixas{position:relative;height:0;overflow:visible;margin:0;z-index:20;pointer-events:none}
+.sl-faixa{position:absolute;left:-5%;width:110%;top:0;padding:15px 0;overflow:hidden;white-space:nowrap;
+  font-family:Montserrat,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.sl-faixa-tras{background:#2a080b;color:rgba(255,255,255,.55);transform:translateY(-50%) rotate(2.2deg)}
+.sl-faixa-frente{background:#4f1015;color:#f5efe6;transform:translateY(-50%) rotate(-2deg);box-shadow:0 10px 30px rgba(35,5,8,.3)}
+.sl-fx-trilha{display:inline-flex;align-items:center;animation:sl-fx 45s linear infinite;will-change:transform}
+.sl-faixa-tras .sl-fx-trilha{animation-direction:reverse;animation-duration:55s}
+.sl-fx-item{padding:0 22px}
+.sl-fx-item b{font-weight:700}
+.sl-faixa-frente .sl-fx-item b{color:#e2c08f}
+.sl-fx-ico{width:18px;height:18px;flex-shrink:0;color:#c9a46a}
+@keyframes sl-fx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:767px){
+  .sl-faixa-tras{transform:translateY(-50%) rotate(5deg)}
+  .sl-faixa-frente{transform:translateY(-50%) rotate(-4.5deg)}
+  .sl-faixa{font-size:12px;padding:11px 0}
+  .sl-fx-item{padding:0 14px}
+  .sl-fx-ico{width:15px;height:15px}
+}
+@media (prefers-reduced-motion:reduce){.sl-fx-trilha{animation:none}}
+</style>
+`);
+
+// ---------- seção abaixo do hero: mosaico de categorias (formato da referência enviada) ----------
+// Título à esquerda + texto à direita, e um mosaico: card alto à esquerda, card largo em cima
+// e dois menores embaixo, cada um com etiqueta em pílula e seta redonda. A seção antiga fica escondida.
+W('5acfb064').removeAttr('id').attr('style', 'display:none!important');
+{
+  const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg>';
+  const card = (cls, img, alt, rotulo, pos = 'center') =>
+    `<a class="sl-amb-card ${cls}" href="${wa(`Olá! Vim pelo site e quero ver opções de ${rotulo.toLowerCase()}.`)}" target="_blank" rel="noopener" aria-label="${rotulo} - falar no WhatsApp">
+      <img src="${img}" alt="${alt}" loading="lazy" style="object-position:${pos}">
+      <span class="sl-amb-seta">${seta}</span>
+      <span class="sl-amb-rotulo">${rotulo}</span>
+    </a>`;
+  W('5acfb064').before(`
+<section class="sl-amb" id="ambientes" aria-labelledby="sl-amb-titulo">
+  <div class="sl-amb-in">
+    <div class="sl-amb-topo">
+      <div>
+        <p class="sl-amb-olho"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h3v14h11v3H5z" opacity=".35"/><path fill="currentColor" d="M9 3h3v11h7v3H9z"/></svg>Nossos ambientes</p>
+        <h2 id="sl-amb-titulo">Encontre o móvel que ${D('combina')} com você</h2>
+      </div>
+      <p class="sl-amb-desc">De salas de jantar a quartos e estofados, nosso showroom reúne peças de fabricação própria para cada ambiente da sua casa.</p>
+    </div>
+    <div class="sl-amb-grade">
+      ${card('sl-amb-alto', 'img/amb-mesa-organica.webp', 'Mesa orgânica de madeira maciça com cadeiras de palhinha', 'Salas de jantar', '40% 60%')}
+      ${card('sl-amb-largo', 'img/amb-showroom.webp', 'Showroom da Marcenaria São Lucas em Contagem', 'Nosso showroom', '50% 45%')}
+      ${card('sl-amb-a', 'img/amb-cama.webp', 'Cama de casal em madeira com cabeceira iluminada e colchão', 'Quartos', '50% 62%')}
+      ${card('sl-amb-b', 'img/amb-sofa.webp', 'Sofá com chaise e almofadas em linho claro', 'Sofás e poltronas', '50% 45%')}
+    </div>
+  </div>
+</section>`);
+}
+$('head').append(`<style id="sl-amb-css">
+.sl-amb{background:#f4f2ef;padding:120px 0 40px;font-family:Montserrat,sans-serif}
+.sl-amb-in{max-width:1360px;margin:0 auto;padding:0 4vw}
+.sl-amb-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:56px;margin-bottom:52px}
+.sl-amb-olho{display:flex;align-items:center;gap:9px;margin:0 0 18px;font-size:15px;font-weight:500;color:#3a0a0e;letter-spacing:.02em}
+.sl-amb-olho svg{width:19px;height:19px;color:#6a141a}
+/* títulos na tipografia do site: Royal Castle em maiúsculas, destaque em degradê dourado (.degrade) */
+.sl-amb h2,.sl-dq h2{margin:0;font-family:"Royal Castle",sans-serif;font-weight:400;text-transform:uppercase;color:#2a080b;
+  font-size:clamp(32px,3.6vw,54px);line-height:1.1;letter-spacing:normal}
+.sl-amb-desc{max-width:430px;margin:0 0 8px;font-size:17px;line-height:1.65;color:#6b5f5a}
+.sl-amb-grade{display:grid;grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:310px 310px;gap:18px}
+.sl-amb-alto{grid-column:1;grid-row:1 / span 2}
+.sl-amb-largo{grid-column:2 / span 2;grid-row:1}
+.sl-amb-card{position:relative;display:block;overflow:hidden;border-radius:26px;background:#d9d2cb;text-decoration:none;isolation:isolate}
+.sl-amb-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sl-amb-card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,5,7,.28),rgba(20,5,7,0) 40%);pointer-events:none}
+.sl-amb-card:hover img{transform:scale(1.05)}
+.sl-amb-seta{position:absolute;top:18px;right:18px;z-index:1;width:44px;height:44px;border-radius:50%;background:#fff;color:#3a0a0e;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:background .25s,color .25s}
+.sl-amb-seta svg{width:19px;height:19px}
+.sl-amb-card:hover .sl-amb-seta{background:#6a141a;color:#fff}
+.sl-amb-rotulo{position:absolute;left:18px;bottom:18px;z-index:1;padding:11px 20px;border-radius:999px;background:#fff;color:#2a080b;
+  font-size:15.5px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.sl-amb-card:focus-visible{outline:3px solid #c9a46a;outline-offset:3px}
+@media (max-width:1024px){
+  .sl-amb{padding:110px 0 30px}
+  .sl-amb-grade{grid-template-rows:250px 250px}
+}
+@media (max-width:767px){
+  .sl-amb{padding:100px 0 24px}
+  .sl-amb-in{padding:0 18px}
+  .sl-amb-topo{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:26px}
+  .sl-amb-desc{max-width:none;margin:0}
+  .sl-amb-grade{grid-template-columns:1fr 1fr;grid-template-rows:380px 230px 210px;gap:12px}
+  .sl-amb-alto{grid-column:1 / span 2;grid-row:1}
+  .sl-amb-largo{grid-column:1 / span 2;grid-row:2}
+  .sl-amb-a{grid-column:1;grid-row:3}
+  .sl-amb-b{grid-column:2;grid-row:3}
+  .sl-amb-card{border-radius:18px}
+  .sl-amb-rotulo{font-size:13.5px;padding:8px 14px;left:12px;bottom:12px}
+  .sl-amb-seta{width:38px;height:38px;top:12px;right:12px}
+  .sl-amb-desc{font-size:16px}
+}
+/* a seção seguinte tinha sido puxada para cima por causa da faixa de logos; com o mosaico não precisa */
+html body .elementor-element.elementor-element-4536a33c{margin-top:0!important}
+</style>
+`);
+
+// ---------- destaques: carrossel de produtos logo abaixo do mosaico (formato da referência enviada) ----------
+// Sem preços (o cliente não informou): no lugar do preço vai o tipo de peça; o botão pede orçamento no WhatsApp.
+{
+  const IG = 'https://www.instagram.com/marcenariasaolucas/';
+  const produtos = [
+    ['img/post05.jpg', 'Mesa orgânica de madeira maciça', 'Sala de jantar', 'Tampo com borda natural e cadeiras estofadas', '50% 60%'],
+    ['img/dq-conjunto-classico.webp', 'Conjunto de jantar clássico', 'Sala de jantar', 'Tampo claro e cadeiras de madeira estofadas', '50% 55%'],
+    ['img/dq-mesa-redonda-branca.webp', 'Mesa redonda com tampo branco', 'Sala de jantar', 'Base central e cadeiras em linho claro', '50% 65%'],
+    ['img/sofa-retratil.webp', 'Sofá retrátil', 'Sala de estar', 'Assento retrátil e almofadas macias', '52% 60%'], // (01/12) foto do Instagram da loja (post CVOO9k2J3HV), no lugar da mesa redonda com palhinha
+    ['img/post04.jpg', 'Cama de casal com colchão', 'Quarto', 'Cabeceira com nichos iluminados', '50% 62%'], // (01/12) no lugar da mesa com tampo de vidro
+    ['img/dq-cadeira-palhinha.webp', 'Cadeira com encosto de palhinha', 'Cadeira', 'Madeira maciça e assento estofado', '40% 45%'],
+    ['img/dq-mesa-jogos.webp', 'Mesa de jogos com tabuleiro', 'Peça especial', 'Torneada em madeira, com tampo de xadrez', '40% 45%'],
+  ];
+  const coracao = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+  const cards = produtos.map(([img, nome, tipo, desc, pos]) => `
+      <article class="sl-dq-card">
+        <img src="${img}" alt="${nome}" loading="lazy" style="object-position:${pos}">
+        <div class="sl-dq-info">
+          <div class="sl-dq-txt">
+            <p class="sl-dq-tipo">${tipo}</p>
+            <h3>${nome}</h3>
+          </div>
+          <a class="sl-dq-btn" href="${wa(`Olá! Vim pelo site e quero um orçamento: ${nome}.`)}" target="_blank" rel="noopener" aria-label="Pedir orçamento: ${nome}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>`).join('');
+  $('.sl-amb').after(`
+<section class="sl-dq" id="destaques" aria-labelledby="sl-dq-titulo">
+  <div class="sl-dq-topo">
+    <div>
+      <p class="sl-amb-olho"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h3v14h11v3H5z" opacity=".35"/><path fill="currentColor" d="M9 3h3v11h7v3H9z"/></svg>Móveis em destaque</p>
+      <h2 id="sl-dq-titulo">Selecionados ${D('a dedo')},<br>prontos para você</h2>
+    </div>
+    <div class="sl-dq-ctrl">
+      <a class="sl-dq-todos" href="${IG}" target="_blank" rel="noopener">Ver todos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <button class="sl-dq-nav" type="button" data-dir="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="sl-dq-nav" type="button" data-dir="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <div class="sl-dq-trilha" tabindex="0" aria-label="Móveis em destaque (role para os lados)">${cards}
+  </div>
+</section>`);
+}
+$('head').append(`<style id="sl-dq-css">
+.sl-dq{background:#f4f2ef;padding:70px 0 90px;font-family:Montserrat,sans-serif;overflow:hidden}
+.sl-dq-topo{max-width:1360px;margin:0 auto 52px;padding:0 4vw;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.sl-dq-ctrl{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-bottom:6px}
+.sl-dq-todos{display:inline-flex;align-items:center;gap:9px;padding:14px 26px;border:1.5px solid #3a0a0e;border-radius:999px;color:#2a080b;text-decoration:none;font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.sl-dq-todos svg{width:17px;height:17px}
+.sl-dq-todos:hover{background:#3a0a0e;color:#fff}
+.sl-dq-nav{width:52px;height:52px;border-radius:50%;border:1px solid rgba(42,8,11,.18);background:#fff;color:#2a080b;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.sl-dq-nav svg{width:21px;height:21px}
+.sl-dq-nav:hover{background:#3a0a0e;color:#fff}
+.sl-dq-nav:disabled{opacity:.35;cursor:default;background:#fff;color:#2a080b}
+.sl-dq-trilha{--lado:max(4vw,calc((100vw - 1360px) / 2 + 4vw));display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:4px var(--lado) 10px;scroll-padding:0 var(--lado);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sl-dq-trilha::-webkit-scrollbar{display:none}
+.sl-dq-trilha:focus-visible{outline:2px solid #c9a46a;outline-offset:-2px}
+.sl-dq-card{position:relative;flex:0 0 340px;height:480px;border-radius:26px;overflow:hidden;scroll-snap-align:start;background:#2a080b;isolation:isolate}
+.sl-dq-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sl-dq-card:hover img{transform:scale(1.05)}
+.sl-dq-card::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(18,4,6,.92) 0%,rgba(18,4,6,.55) 38%,rgba(18,4,6,0) 62%)}
+.sl-dq-fav{position:absolute;z-index:2;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sl-dq-fav svg{width:18px;height:18px}
+.sl-dq-fav[aria-pressed="true"]{background:#fff;color:#8e1f27}
+.sl-dq-fav[aria-pressed="true"] path{fill:currentColor}
+.sl-dq-info{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:22px;color:#fff}
+.sl-dq-info h3{margin:0 0 12px;font-family:Montserrat,sans-serif;font-size:20px;font-weight:600;line-height:1.25;color:#fff;text-transform:none}
+.sl-dq-linha{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}.sl-dq-linha > *{white-space:nowrap}
+.sl-dq-pill{padding:5px 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:13px;color:rgba(255,255,255,.9)}
+.sl-dq-linha strong{font-size:15.5px;font-weight:700;color:#e2c08f}
+.sl-dq-desc{margin:0 0 18px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.72)}
+.sl-dq-btn{display:block;text-align:center;padding:14px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;font-size:15px;font-weight:600;transition:background .2s,color .2s}
+.sl-dq-btn:hover{background:#fff;color:#2a080b}
+/* (01/12) card mais limpo: sem coração, sem descrição e sem linha de preço; tipo pequeno + nome + botão redondo */
+html body .sl-dq-card::after{background:linear-gradient(0deg,rgba(18,4,6,.82) 0%,rgba(18,4,6,.35) 26%,rgba(18,4,6,0) 46%)}
+html body .sl-dq-info{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:22px 22px 24px}
+.sl-dq-txt{min-width:0}
+.sl-dq-tipo{margin:0 0 6px;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e2c08f}
+html body .sl-dq-info h3{margin:0;font-size:19px;font-weight:600;line-height:1.25}
+html body .sl-dq-btn{flex:0 0 46px;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:0;
+  background:#fff;color:#2a080b;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+html body .sl-dq-btn svg{width:19px;height:19px;transition:transform .25s}
+html body .sl-dq-btn:hover{background:#c9a46a;color:#2a080b}
+html body .sl-dq-btn:hover svg{transform:translate(2px,-2px)}
+html body .sl-dq-btn:focus-visible{outline:2px solid #e2c08f;outline-offset:3px}
+@media (max-width:767px){
+  html body .sl-dq-info{padding:18px 18px 20px}
+  html body .sl-dq-info h3{font-size:17px}
+  html body .sl-dq-btn{flex-basis:42px;width:42px;height:42px}
+}
+@media (max-width:767px){
+  .sl-dq{padding:50px 0 64px}
+  .sl-dq-topo{flex-direction:column;align-items:flex-start;gap:20px;padding:0 18px;margin-bottom:26px}
+  .sl-dq-trilha{--lado:18px;gap:10px}
+  .sl-dq-card{flex-basis:290px;height:430px}
+  .sl-dq-info{padding:18px}
+  .sl-dq-info h3{font-size:18px}
+}
+</style>
+`);
+
+// seção "Compromisso São Lucas / Qualidade e tradição para você e sua família": removida a pedido do usuário (01/12)
+remove('4536a33c');
+// ---------- acabamento da base do hero (no lugar das faixas, pedido do usuário em 01/12) ----------
+// Uma "aba" da cor da seção seguinte sobe no meio da base do hero, com um ícone de mouse que leva aos ambientes.
+$('.sl-faixas').remove();
+// (01/12) a aba central foi trocada por uma onda: base quase reta à esquerda que sobe numa curva suave à direita
+$('.sl-hero').append(`
+  <svg class="sl-hero-onda" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80V66H960C1060 66 1092 18 1196 16H1440V80Z"/></svg>`);
+$('head').append(`<style id="sl-hero-onda-css">
+.sl-hero-onda{position:absolute;left:0;right:0;bottom:-1px;z-index:2;display:block;width:100%;height:80px;fill:#f4f2ef;pointer-events:none}
+.sl-amb{padding-top:80px}
+@media (max-width:1024px){.sl-amb{padding-top:72px}.sl-hero-onda{height:60px}}
+@media (max-width:767px){.sl-amb{padding-top:52px}.sl-hero-onda{height:40px}}
+</style>
+`);
+
+// ---------- "A escolha certa para você" no formato da referência de 01/12 (grade de cards brancos) ----------
+// Selo + título à esquerda, selo "25 anos de tradição" com foto à direita, e 6 cards em grade 3x2 com ícone vinho,
+// título, texto e linhas decorativas embaixo. Fundo branco (regra do site). A seção antiga (621dcdd) fica escondida.
+W('621dcdd').removeAttr('id').attr('style', 'display:none!important');
+{
+  const escudo = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const itens = [
+    ['Preço justo, <br>direto da fábrica', 'Como produzimos os nossos móveis, você compra <strong>direto de quem fabrica</strong>, com um custo-benefício que os nossos clientes fazem questão de elogiar.'],
+    ['Alto padrão em <br>cada detalhe', 'Da madeira aos tecidos e ao acabamento, cada peça é feita para unir <strong>beleza, conforto e durabilidade</strong> no dia a dia da sua casa.'],
+    ['25 anos <br>de tradição', 'São mais de duas décadas mobiliando casas em Contagem e região, com clientes que <strong>compram com a gente há mais de dez anos</strong>.'],
+    ['Showroom completo <br>para conhecer', 'Venha ver, tocar e experimentar os móveis na nossa loja no <strong>bairro Arcádia, em Contagem/MG</strong>, antes de decidir.'],
+    ['Atendimento <br>atencioso e próximo', 'Nossa equipe ajuda você a escolher o móvel certo para o seu espaço, com a <strong>atenção e a cordialidade</strong> que os clientes destacam.'],
+    ['Móveis para <br>cada ambiente', 'Salas de jantar, mesas, cadeiras, camas, sofás e poltronas de <strong>fabricação própria</strong>, para mobiliar a casa inteira num lugar só.'],
+  ];
+  W('621dcdd').before(`
+<section class="sl-dif" id="diferenciais" aria-labelledby="sl-dif-titulo">
+  <div class="sl-dif-in">
+    <div class="sl-dif-topo">
+      <div>
+        <p class="sl-dif-selo">A escolha certa para você</p>
+        <h2 id="sl-dif-titulo">Escolha a ${D('São Lucas')} e tenha tudo em um só lugar</h2>
+        <p class="sl-dif-desc">Móveis de alto padrão, de fabricação própria, para todos os ambientes da sua casa.</p>
+      </div>
+      <div class="sl-dif-destaque" aria-hidden="true">
+        <span class="sl-dif-pilula"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></b>25 anos de tradição</span>
+        <span class="sl-dif-foto"><span class="sl-dif-foto-corte"><img src="img/dif-moca-recorte.webp" alt="" width="480" height="665" loading="lazy"></span><em class="sl-dif-marca">SL</em><i>${escudo}</i></span>
+      </div>
+    </div>
+    <ul class="sl-dif-grade">${itens.map(([t, d]) => `
+      <li class="sl-dif-card">
+        <span class="sl-dif-ico">${escudo}</span>
+        <h3>${t}</h3>
+        <p>${d}</p>
+        <span class="sl-dif-linhas" aria-hidden="true"><i></i><i></i></span>
+      </li>`).join('')}
+    </ul>
+  </div>
+</section>`);
+}
+$('head').append(`<style id="sl-dif-css">
+.sl-dif{position:relative;padding:100px 4vw 110px;background:#fff;font-family:Montserrat,sans-serif;color:#2a080b}
+.sl-dif-in{max-width:1180px;margin:0 auto}
+.sl-dif-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:44px}
+.sl-dif-selo{display:inline-block;margin:0 0 20px;padding:7px 14px;border-radius:8px;background:#fff;border:1px solid rgba(42,8,11,.12);
+  box-shadow:0 4px 14px rgba(42,8,11,.06);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#2a080b}
+.sl-dif h2{margin:0 0 16px;max-width:760px;text-wrap:balance;font-family:"Royal Castle",sans-serif;font-weight:400;text-transform:uppercase;color:#2a080b;font-size:clamp(30px,3.2vw,46px);line-height:1.12}
+.sl-dif-desc{margin:0;max-width:460px;font-size:15.5px;line-height:1.65;color:#6b5f5a}
+.sl-dif-destaque{position:relative;display:flex;align-items:center;flex-shrink:0;padding:0 8px 10px 0}
+.sl-dif-destaque::before{content:"";position:absolute;inset:-30px -40px -10px -60px;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(42,8,11,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(42,8,11,.05) 1px,transparent 1px);background-size:88px 88px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+.sl-dif-pilula{position:relative;z-index:3;display:inline-flex;align-items:center;gap:16px;margin:70px -40px 0 0;padding:16px 30px 16px 18px;border-radius:18px;background:#fff;
+  border:1px solid rgba(42,8,11,.08);box-shadow:0 18px 40px rgba(42,8,11,.10);font-size:19px;font-weight:500;color:#2a080b;white-space:nowrap}
+.sl-dif-pilula b{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;border:1px solid rgba(201,164,106,.55);color:#b58a4c}
+.sl-dif-pilula svg{width:20px;height:20px}
+.sl-dif-foto{position:relative;z-index:2;display:block;width:290px;height:280px}
+.sl-dif-foto::before{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;border-radius:20px;background:linear-gradient(135deg,#8e1f27 0%,#4f1015 60%,#2a080b 100%);box-shadow:0 22px 44px rgba(42,8,11,.22)}
+.sl-dif-foto-corte{position:absolute;inset:0;clip-path:inset(-80px 0 0 0 round 0 0 20px 20px)}
+.sl-dif-foto img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:282px;width:auto;max-width:none;display:block}
+.sl-dif-marca{position:absolute;z-index:3;left:18px;top:78px;width:44px;height:44px;border-radius:50%;background:#4f1015;border:3px solid #fff;box-shadow:0 8px 18px rgba(42,8,11,.2);
+  display:flex;align-items:center;justify-content:center;font-family:"Royal Castle",serif;font-style:normal;font-size:15px;letter-spacing:.02em;color:#e2c08f}
+.sl-dif-foto i{position:absolute;z-index:3;right:-12px;bottom:-12px;width:42px;height:42px;border-radius:50%;background:#4f1015;color:#e2c08f;border:3px solid #fff;box-shadow:0 8px 18px rgba(42,8,11,.2);display:flex;align-items:center;justify-content:center}
+.sl-dif-foto i svg{width:18px;height:18px}
+.sl-dif-grade{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sl-dif-card{position:relative;display:flex;flex-direction:column;padding:32px 30px 28px;border-radius:18px;background:linear-gradient(180deg,#fff 0%,#fbf9f8 100%);
+  border:1px solid rgba(42,8,11,.07);box-shadow:0 14px 34px rgba(42,8,11,.07);transition:transform .25s,box-shadow .25s}
+.sl-dif-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(42,8,11,.12)}
+.sl-dif-ico{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#8e1f27,#6a141a);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:34px;box-shadow:0 6px 16px rgba(106,20,26,.3)}
+.sl-dif-ico svg{width:22px;height:22px}
+.sl-dif-card h3{margin:0 0 14px;font-family:Montserrat,sans-serif;font-size:21px;font-weight:500;line-height:1.25;color:#2a080b;text-transform:none}
+.sl-dif-card p{margin:0 0 30px;font-size:14px;line-height:1.65;color:#4a3f3b;flex:1}
+.sl-dif-card p strong{color:#2a080b;font-weight:600}
+.sl-dif-linhas{display:flex;justify-content:space-between;gap:20px}
+.sl-dif-linhas i{height:2px;border-radius:2px;background:#8e1f27;opacity:.75}
+.sl-dif-linhas i:first-child{flex:0 0 62%}
+.sl-dif-linhas i:last-child{flex:0 0 18%}
+@media (max-width:1024px){.sl-dif-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){
+  .sl-dif{padding:70px 18px 80px}
+  .sl-dif-topo{flex-direction:column;align-items:flex-start;gap:26px;margin-bottom:30px}
+  .sl-dif-destaque{align-self:center;padding:0 12px 10px 0;max-width:100%}
+  .sl-dif-foto{width:168px;height:196px}
+  .sl-dif-foto::before{height:128px;border-radius:16px}
+  .sl-dif-foto-corte{clip-path:inset(-60px 0 0 0 round 0 0 16px 16px)}
+  .sl-dif-foto img{height:198px}
+  .sl-dif-marca{left:12px;top:56px;width:36px;height:36px;font-size:12px}
+  .sl-dif-foto i{width:36px;height:36px;right:-10px;bottom:-10px}
+  .sl-dif-foto i svg{width:15px;height:15px}
+  .sl-dif-pilula{font-size:13px;gap:9px;padding:9px 14px 9px 9px;margin:56px -30px 0 0;border-radius:14px}
+  .sl-dif-pilula b{width:32px;height:32px;border-radius:8px}
+  .sl-dif-pilula svg{width:16px;height:16px}
+  .sl-dif-grade{grid-template-columns:1fr;gap:14px}
+  .sl-dif-card{padding:26px 22px 22px}
+  .sl-dif-ico{margin-bottom:22px}
+  .sl-dif-card h3 br{display:none}
+}
+</style>
+`);
+
+// ---------- hero no formato da imagem enviada em 01/12 (sala de jantar à noite, teto vinho) ----------
+// Texto e botões centralizados no alto, sobre o vinho escuro da foto; a mesa fica embaixo, à vista.
+{
+  const ico = $('.sl-hero .sl-hbtn-cheio svg').toString();
+  const seta = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M6 13l6 6 6-6"/></svg>';
+  $('.sl-hero').addClass('sl-hero-noite');
+  $('.sl-hero .sl-selo').remove();
+  $('.sl-hero .sl-hero-txt').html(`
+      <p class="sl-hero-olho">Há 25 anos</p>
+      <h1>Móveis de alto <br class="sl-br-mob">padrão com <span>qualidade</span>, <br class="sl-br-mob">tradição <br class="sl-br-desk">e <span>exclusividade</span></h1>
+      <div class="sl-hero-linha" aria-hidden="true"><i></i></div>
+      <p class="sl-hero-sub"><span class="sl-sub-longo">Da nossa fábrica direto para a sua casa: salas de jantar, mesas, camas, sofás e poltronas com </span><span class="sl-sub-curto">Direto da fábrica, com </span><strong>acabamento impecável</strong> e <strong>preço justo</strong>.</p>
+      <div class="sl-hero-btns">
+        <a class="sl-hbtn sl-hbtn-cheio" href="${wa('Olá! Vim pelo site e quero um orçamento.')}" target="_blank" rel="noopener">Pedir orçamento ${ico}</a>
+        <a class="sl-hbtn sl-hbtn-contorno sl-so-desk" href="#ambientes">Ver ambientes ${seta}</a>
+      </div>`);
+}
+$('head').append(`<style id="sl-hero-noite-css">
+.sl-hero.sl-hero-noite{align-items:flex-start;background:#2c0709 url("img/hero-mesa-noite.webp") center 80%/cover no-repeat}
+.sl-hero.sl-hero-noite::before{background:linear-gradient(180deg,rgba(38,6,8,.9) 0%,rgba(38,6,8,.78) 40%,rgba(38,6,8,.25) 62%,rgba(38,6,8,0) 76%)}
+.sl-hero-noite .sl-hero-in{justify-content:center;padding:150px 4vw 120px}
+.sl-hero-noite .sl-hero-txt{max-width:860px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sl-hero-noite .sl-br-mob{display:none}
+.sl-hero-noite .sl-sub-curto{display:none}
+.sl-hero-noite .sl-hero-olho{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font-size:12.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#e2c08f}
+.sl-hero-noite .sl-hero-olho i{width:5px;height:5px;background:#e2c08f;transform:rotate(45deg)}
+.sl-hero-noite h1{font-size:clamp(30px,3.4vw,52px);max-width:840px}
+.sl-hero-noite .sl-hero-linha{margin:26px auto;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0))}
+.sl-hero-noite .sl-hero-sub{max-width:600px;margin:0 auto;font-size:17px}
+.sl-hero-noite .sl-hero-btns{justify-content:center;margin-top:32px}
+@media (max-width:767px){
+  .sl-hero.sl-hero-noite{align-items:flex-start;background-position:center top}
+  .sl-hero.sl-hero-noite::before{background:linear-gradient(180deg,rgba(38,6,8,.75) 0%,rgba(38,6,8,.5) 45%,rgba(38,6,8,0) 62%)}
+  .sl-hero-noite .sl-hero-in{padding:108px 22px 96px}
+  .sl-hero-noite .sl-olho-local{display:none}
+  .sl-hero-noite .sl-br-mob{display:inline}
+  .sl-hero-noite .sl-br-desk{display:none}
+  /* harmonia no celular: 4 linhas fixas, espaçamentos iguais e botões da mesma largura */
+  .sl-hero-noite .sl-sub-longo{display:none}
+  html body .sl-hero-noite .sl-so-desk{display:none}
+  .sl-hero-noite .sl-sub-curto{display:inline}
+  html body .sl-hero-noite h1{font-size:min(23.5px,6.1vw);line-height:1.2;letter-spacing:.01em}
+  html body .sl-hero-noite .sl-hero-olho{margin-bottom:18px}
+  html body .sl-hero-noite .sl-hero-linha{width:150px;margin:20px auto}
+  html body .sl-hero-noite .sl-hero-sub{max-width:330px;font-size:14.5px;line-height:1.6;text-wrap:balance;color:rgba(255,255,255,.85)}
+  html body .sl-hero-noite .sl-hero-btns{flex-direction:row;flex-wrap:nowrap;justify-content:center;gap:8px;margin-top:24px;width:100%}
+  html body .sl-hero-noite .sl-hbtn{width:260px;justify-content:center;gap:10px;padding:15px 20px;font-size:13px;white-space:nowrap}
+  html body .sl-hero-noite .sl-hbtn svg{width:16px;height:16px}
+  .sl-hero-noite .sl-hero-olho{font-size:11.5px;letter-spacing:.14em;margin-bottom:16px;flex-wrap:wrap;justify-content:center}
+  .sl-hero-noite h1{font-size:clamp(25px,7vw,30px)}
+  .sl-hero-noite .sl-hero-linha{margin:18px auto}
+  .sl-hero-noite .sl-hero-sub{font-size:14.5px}
+  .sl-hero-noite .sl-hero-btns{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px}
+  .sl-hero-noite .sl-hbtn{padding:13px 20px;font-size:12.5px}
+}
+/* computador/tablet: foto horizontal (pedido em 01/12) e texto à esquerda, sobre a parede vinho */
+@media (min-width:768px){
+  html body .sl-hero.sl-hero-noite{align-items:center;background:#2c0709 url("img/hero-mesa-noite-desktop.webp") 62% 92%/auto 120% no-repeat}
+  html body .sl-hero.sl-hero-noite::before{background:linear-gradient(90deg,rgba(38,6,8,.9) 0%,rgba(38,6,8,.72) 30%,rgba(38,6,8,.25) 55%,rgba(38,6,8,0) 72%),linear-gradient(0deg,rgba(38,6,8,.45) 0%,rgba(38,6,8,0) 30%)}
+  html body .sl-hero-noite .sl-hero-in{justify-content:flex-start;max-width:1320px;padding:130px 4vw 120px}
+  html body .sl-hero-noite .sl-hero-txt{max-width:600px;margin:0;text-align:left;align-items:flex-start}
+  html body .sl-hero-noite h1{font-size:clamp(30px,3.2vw,48px)}
+  html body .sl-hero-noite .sl-hero-linha{margin:26px 0;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
+  html body .sl-hero-noite .sl-hero-sub{margin:0;max-width:520px}
+  html body .sl-hero-noite .sl-hero-btns{justify-content:flex-start}
+}
+</style>
+`);
+// ---------- base do hero no formato da referência de 01/12 ----------
+// A seção seguinte "sobe" com cantos arredondados e um recorte no meio, onde fica uma pílula dourada com seta.
+$('.sl-hero-onda').remove();
+$('.sl-hero').append(`
+  <div class="sl-hero-base" aria-hidden="true">
+    <span class="sl-hb-lado sl-hb-esq"></span>
+    <svg class="sl-hb-meio" viewBox="0 0 170 70" preserveAspectRatio="none"><path d="M-6 0H0C40 0 50 4 62 22C74 42 78 52 85 52C92 52 96 42 108 22C120 4 130 0 170 0H176V72H-6Z"/></svg>
+    <span class="sl-hb-lado sl-hb-dir"></span>
+  </div>
+  <a class="sl-hero-rolar" href="#ambientes" aria-label="Rolar para os ambientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
+$('head').append(`<style id="sl-hero-base-css">
+.sl-hero-base{position:absolute;left:0;right:0;bottom:-1px;z-index:2;height:34px;display:flex;pointer-events:none}
+.sl-hb-lado{flex:1;background:#f4f2ef}
+.sl-hb-esq{border-top-left-radius:32px}
+.sl-hb-dir{border-top-right-radius:32px}
+.sl-hb-meio{position:relative;z-index:1;flex:0 0 170px;width:170px;height:100%;fill:#f4f2ef;display:block;overflow:visible}
+/* sem emenda entre o hero e a seção de baixo */
+html body .sl-amb{margin-top:-2px;position:relative;z-index:3}
+.sl-hero-rolar{position:absolute;z-index:3;left:50%;bottom:16px;transform:translateX(-50%);width:28px;height:50px;border:1.5px solid #c9a46a;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;color:#c9a46a;text-decoration:none;transition:background .25s,color .25s}
+.sl-hero-rolar svg{width:16px;height:16px;transition:transform .25s}
+.sl-hero-rolar:hover{background:#c9a46a;color:#2a080b}
+.sl-hero-rolar:hover svg{transform:translateY(2px)}
+.sl-hero-rolar:focus-visible{outline:2px solid #e2c08f;outline-offset:3px}
+@media (max-width:767px){
+  .sl-hero-base{height:26px}
+  .sl-hb-esq{border-top-left-radius:22px}
+  .sl-hb-dir{border-top-right-radius:22px}
+  .sl-hb-meio{flex-basis:130px;width:130px}
+  .sl-hero-rolar{width:24px;height:40px;bottom:12px}
+  .sl-hero-rolar svg{width:14px;height:14px}
+}
+</style>
+`);
+// ---------- cards de depoimentos escondidos (eram avaliações da Faiol, do modelo) até chegarem as avaliações reais da São Lucas (01/12) ----------
+remove("c7f2a06");
+// ---------- seção "Nota 4,7 no Google" removida a pedido do usuário (01/12) ----------
+remove("27a62982");
+// ---------- seção "Venha nos visitar" removida a pedido do usuário (01/12) ----------
+remove("395f8507");
+// ---------- rodapé completo no lugar do "Não fique com dúvidas" + copyright (pedido em 01/12) ----------
+remove('2ff4ef67');
+remove('e9c07e3'); // bloco vazio depois do rodapé (sobrava uma faixa clara)
+remove('4a93f1af'); // seção 'Tenha seu orçamento agora mesmo!' (formulário) excluída a pedido
+{
+  const IG = 'https://www.instagram.com/marcenariasaolucas/';
+  const icoIg = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
+  const icoWa = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.2-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>';
+  const icoPin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const icoTel = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+  const nav = [['#inicio', 'Início'], ['#ambientes', 'Ambientes'], ['#destaques', 'Móveis em destaque'], ['#diferenciais', 'Diferenciais'], ['#depoimentos', 'Depoimentos'], ['#localizacao', 'Localização'], ['#duvidas', 'Dúvidas frequentes']];
+  const moveis = ['Salas de jantar', 'Mesas', 'Cadeiras', 'Camas', 'Sofás', 'Poltronas'];
+  W('8294e5').replaceWith(`
+<footer class="sl-rod" aria-label="Rodapé">
+  <div class="sl-rod-in">
+    <div class="sl-rod-marca">
+      <img src="img/logo/logo-nome-fundo-vermelho.svg" alt="Marcenaria São Lucas" width="455" height="124" loading="lazy">
+      <p>Indústria e comércio de móveis de alto padrão em Contagem/MG. Há <strong>25 anos</strong> levando qualidade, tradição e exclusividade para a sua casa.</p>
+      <div class="sl-rod-redes">
+        <a href="${IG}" target="_blank" rel="noopener" aria-label="Instagram da Marcenaria São Lucas">${icoIg}</a>
+        <a href="${wa()}" target="_blank" rel="noopener" aria-label="WhatsApp da Marcenaria São Lucas">${icoWa}</a>
+      </div>
+    </div>
+    <nav class="sl-rod-col" aria-label="Navegue pelo site">
+      <h3>Navegue</h3>
+      <ul>${nav.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+    </nav>
+    <div class="sl-rod-col">
+      <h3>Nossos móveis</h3>
+      <ul>${moveis.map(m => `<li><a href="${wa(`Olá! Vim pelo site e quero ver opções de ${m.toLowerCase()}.`)}" target="_blank" rel="noopener">${m}</a></li>`).join('')}</ul>
+    </div>
+    <div class="sl-rod-col sl-rod-contato">
+      <h3>Fale com a gente</h3>
+      <ul>
+        <li>${icoPin}<a href="${MAPS}" target="_blank" rel="noopener">Aníbal Macedo, 730 – Arcádia<br>Contagem/MG – CEP 32041-370</a></li>
+        <li>${icoTel}<a href="tel:+553133967138">(31) 3396-7138</a></li>
+        <li>${icoWa}<a href="${wa()}" target="_blank" rel="noopener">(31) 99781-5050</a></li>
+        <li>${icoIg}<a href="${IG}" target="_blank" rel="noopener">@marcenariasaolucas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="sl-rod-base">
+    <p>© 2026 Marcenaria São Lucas. Todos os direitos reservados.</p>
+    <a href="#inicio" class="sl-rod-topo">Voltar ao topo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</footer>`);
+}
+$('head').append(`<style id="sl-rod-css">
+.sl-rod{font-family:Montserrat,sans-serif;color:rgba(255,255,255,.72);
+  background:radial-gradient(ellipse 50% 70% at 0% 0%,rgba(122,26,32,.4),transparent 70%),#1c0507;padding:72px 4vw 0}
+.sl-rod-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:56px}
+.sl-rod-marca img{width:190px;height:auto;display:block;margin-bottom:20px}
+.sl-rod-marca p{margin:0 0 22px;font-size:14px;line-height:1.7;max-width:320px}
+.sl-rod-marca strong{color:#e2c08f;font-weight:600}
+.sl-rod-redes{display:flex;gap:10px}
+.sl-rod-redes a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(226,192,143,.4);color:#e2c08f;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.sl-rod-redes a:hover{background:#e2c08f;color:#2a080b}
+.sl-rod-redes svg{width:18px;height:18px}
+.sl-rod h3{margin:6px 0 20px;font-family:"Royal Castle",sans-serif;font-weight:400;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.sl-rod ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
+.sl-rod-col a{color:rgba(255,255,255,.72);text-decoration:none;font-size:14px;line-height:1.5;transition:color .2s}
+.sl-rod-col a:hover{color:#e2c08f}
+.sl-rod-contato li{display:flex;align-items:flex-start;gap:10px}
+.sl-rod-contato svg{width:16px;height:16px;flex-shrink:0;margin-top:2px;color:#e2c08f}
+.sl-rod-base{max-width:1180px;margin:0 auto;border-top:1px solid rgba(255,255,255,.1);padding:22px 0 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sl-rod-base p{margin:0;font-size:12.5px;color:rgba(255,255,255,.5)}
+.sl-rod-topo{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#e2c08f;text-decoration:none}
+.sl-rod-topo svg{width:15px;height:15px}
+/* texto interno do Elementor ("desktop"/"mobile") que deve ficar invisível */
+.elementor-screen-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+@media (max-width:1024px){.sl-rod-in{grid-template-columns:1fr 1fr;gap:40px}}
+@media (max-width:767px){
+  .sl-rod{padding:56px 22px 0}
+  .sl-rod-in{grid-template-columns:1fr 1fr;gap:34px 20px;padding-bottom:40px}
+  .sl-rod-marca,.sl-rod-contato{grid-column:1 / -1}
+  .sl-rod-base{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+`);
+// ---------- depoimentos reais do Google (perfil da Marcenaria São Lucas, lidos em 01/12/2026) ----------
+// Mesmo desenho dos cards do modelo (branco, nome + estrelas, texto entre aspas, rodapé em itálico, aspas grandes)
+// em carrossel contínuo como o original. Só avaliações de 5 estrelas, com o texto como o cliente escreveu.
+{
+  const est = '<span class="sl-dep-est" aria-label="5 de 5 estrelas">★★★★★</span>';
+  const deps = [
+    ['Everaldo N.', 'Já compro a mais de dez anos nesta loja. Fazem móveis com excelente qualidade e preço justo. Atendimento com excelência e cordialidade.', 'há 1 ano'],
+    ['Sabrina M.', 'Gostei muito do atendimento, os vendedores são muito atenciosos e simpaticos. Os produtos são incríveis de ótima qualidade e com o acabamento impecável. São várias opções de móveis, recomendo demais.', 'há 2 anos'],
+    ['Oswaldo A.', 'Os móveis da minha casa são de grande maioria dessa empresa, e eles são os que permanecem intactos por mais tempo. Material bom, atendimento bom', 'há 2 anos'],
+    ['Rodrigo R.', 'Ótimo atendimento , móveis da melhor qualidade , preços bons e compromisso e cuidado para entregar aquilo que é pedido .', 'há 2 anos'],
+    ['Thais M.', 'Móveis de qualidade!! Compram!<br>Atendente Mateus atencioso e muito hospitaleiro. Simplesmente adorei!', 'há 2 anos'],
+    ['Clara C.', 'Móveis maravilhosos, super recomendo , tenho diversos móveis da loja.', 'há 1 mês'],
+    ['Matheus O.', 'Local bem organizado e vendedores muito simpáticos<br>Preços condizente com a qualidade do produto (ótima)', 'há 2 anos'],
+    ['Laisa S.', 'Excelência no atendimento e na qualidade dos produtos! Recomendo!', 'há 1 ano'],
+    ['João Vitor V.', 'Custo beneficio excelente e ótimo atendimento 🙂', 'há 2 anos'],
+  ];
+  const card = ([n, t, q], oculto) => `
+    <figure class="sl-dep-card"${oculto ? ' aria-hidden="true"' : ''}>
+      <div class="sl-dep-topo"><strong>${n}</strong>${est}</div>
+      <blockquote>"${t}"</blockquote>
+      <figcaption>Avaliação no Google, ${q}</figcaption>
+    </figure>`;
+  W('4cad72be').before(`
+<div class="sl-dep" aria-label="Avaliações de clientes no Google">
+  <div class="sl-dep-trilha">${deps.map(d => card(d)).join('')}${deps.map(d => card(d, true)).join('')}
+  </div>
+</div>
+<a class="sl-dep-google" href="${MAPS}" target="_blank" rel="noopener"><b>4,7</b> ★★★★★ · 20 avaliações no Google · <u>ver todas</u></a>`);
+}
+$('head').append(`<style id="sl-dep-css">
+.sl-dep{width:100vw;margin:34px 0 26px calc(50% - 50vw);overflow:hidden;font-family:Montserrat,sans-serif;text-align:left;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.sl-dep-trilha{display:flex;gap:20px;width:max-content;padding:4px 0;animation:sl-dep-rola 70s linear infinite}
+.sl-dep:hover .sl-dep-trilha{animation-play-state:paused}
+@keyframes sl-dep-rola{to{transform:translateX(calc(-50% - 10px))}}
+@media (prefers-reduced-motion:reduce){.sl-dep{overflow-x:auto}.sl-dep-trilha{animation:none}}
+.sl-dep-card{position:relative;flex:0 0 320px;margin:0;padding:28px 26px 26px;border-radius:18px;background:#fff;border:1px solid #e4e4e4;display:flex;flex-direction:column;overflow:hidden}
+.sl-dep-card::after{content:"”";position:absolute;right:20px;bottom:-34px;font-family:Georgia,serif;font-size:120px;line-height:1;color:#ececec;pointer-events:none}
+.sl-dep-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sl-dep-topo strong{font-size:18px;font-weight:600;color:#001d2e;letter-spacing:.01em}
+.sl-dep-est{color:#d9b47c;font-size:15px;letter-spacing:1px;white-space:nowrap}
+.sl-dep-card blockquote{margin:0 0 24px;padding:0;border:0;font-size:15px;line-height:1.6;color:#001d2e;font-style:normal;letter-spacing:.01em;flex:1}
+.sl-dep-card figcaption{position:relative;z-index:1;font-size:14px;font-weight:600;font-style:italic;color:#001d2e}
+.sl-dep-google{display:inline-block;margin:0 auto 26px;font-family:Montserrat,sans-serif;font-size:13.5px;color:#5e524d;text-decoration:none}
+.sl-dep-google b{font-size:15px;color:#001d2e}
+.sl-dep-google u{color:#8e1f27;font-weight:600}
+@media (max-width:767px){
+  .sl-dep{margin:26px 0 20px calc(50% - 50vw)}
+  .sl-dep-trilha{gap:14px;animation-duration:55s}
+  @keyframes sl-dep-rola{to{transform:translateX(calc(-50% - 7px))}}
+  .sl-dep-card{flex-basis:270px;padding:24px 22px}
+}
+</style>
+`);
+// ---------- seções que não são vinho ficam com fundo BRANCO puro (pedido em 01/12) ----------
+$('head').append(`<style id="sl-fundos-brancos">
+html body .sl-amb,html body .sl-dq{background:#fff}
+html body .sl-hb-lado{background:#fff}
+html body .sl-hb-meio{fill:#fff}
+html body .elementor-element.elementor-element-7c6c04db:not(.elementor-motion-effects-element-type-background){background-color:#fff!important;background-image:none!important}
+</style>`);
+// ---------- rodapé igual ao da hero abaixo de "A escolha certa para você" (01/12) ----------
+// Faixa vinho (tom da hero) entre duas seções brancas: a de cima "desce" com cantos arredondados
+// e a de baixo "sobe" com cantos arredondados + recorte no meio, onde fica a pílula dourada com seta.
+W('48c5f8e7').attr('id', 'por-que-escolher');
+remove('891d5aa'); // seta cinza do modelo: ficava repetida logo abaixo da aba com a seta dourada
+// (01/12) depoimentos com o mesmo cinza da seção "Veja por que escolher" (#f2f2f2) e o card dessa seção em branco
+$('head').append(`<style id="sl-dep-cinza">
+html body .elementor-element.elementor-element-3855ae2f:not(.elementor-motion-effects-element-type-background){background-color:#f2f2f2!important}
+html body .elementor-element.elementor-element-42f5b9a8:not(.elementor-motion-effects-element-type-background){background-color:#fff!important;background-image:none!important}
+</style>`);
+// (01/12) faixa vinho com recorte abaixo da sl-dif removida a pedido do usuário
+// (01/12) rodapé no formato da hero entre "A escolha certa" (branca) e "Veja por que escolher" (cinza #f2f2f2):
+// a seção cinza "sobe" com cantos arredondados e o recorte no meio, com a pílula dourada e a seta.
+// formato da referência de 01/12: a seção branca de cima desce uma "aba" curva sobre a cinza, com a pílula dentro.
+$('.sl-dif').append(`
+  <svg class="sl-dif-aba" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -2H0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0H222V-2Z"/><path d="M0 0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0Z"/></svg>
+  <a class="sl-db-rolar" href="#por-que-escolher" aria-label="Rolar para a próxima seção"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
+$('head').append(`<style id="sl-dif-base-css">
+html body .sl-dif{position:relative;z-index:4}
+.sl-dif-aba{position:absolute;left:50%;bottom:-45px;transform:translateX(-50%);width:220px;height:46px;fill:#fff;display:block;overflow:visible;pointer-events:none}
+.sl-db-rolar{position:absolute;z-index:3;left:50%;bottom:-32px;transform:translateX(-50%);width:28px;height:50px;border:1.5px solid #c9a46a;border-radius:999px;background:#fff;
+  display:flex;align-items:center;justify-content:center;color:#b58a4c;text-decoration:none;transition:background .25s,color .25s}
+.sl-db-rolar svg{width:16px;height:16px;transition:transform .25s}
+.sl-db-rolar:hover{background:#c9a46a;color:#2a080b}
+.sl-db-rolar:hover svg{transform:translateY(2px)}
+.sl-db-rolar:focus-visible{outline:2px solid #e2c08f;outline-offset:3px}
+@media (max-width:767px){
+  .sl-dif-aba{width:170px;height:36px;bottom:-35px}
+  .sl-db-rolar{width:24px;height:40px;bottom:-24px}
+  .sl-db-rolar svg{width:14px;height:14px}
+}
+</style>`);
+// ---------- CTA padrão do site (01/12): pílula dourada "QUERO UM ORÇAMENTO" + círculo branco com seta, em tamanho menor ----------
+{
+  const setaCirc = '<span class="sl-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 15.5l7-7M10 8.5h5.5V14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  $('.sl-hero .sl-hbtn-cheio').each((_, el) => {
+    const a = $(el);
+    a.find('svg').remove();
+    a.addClass('sl-cta').html(`<span class="sl-cta-txt">${a.text().trim()}</span>${setaCirc}`);
+  });
+}
+$('head').append(`<style id="sl-cta-css">
+html body .sl-cta,
+html body .elementor-element-9ca2f20 .elementor-button,
+html body .elementor-element-4cad72be .elementor-button{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:0;
+  padding:8px 8px 8px 26px!important;border:0!important;border-radius:999px!important;
+  background:linear-gradient(90deg,#f0cd97,#feede0,#f3daa5)!important;color:#1e1e1e!important;
+  font-family:Montserrat,sans-serif!important;font-size:14px!important;font-weight:700!important;line-height:1!important;letter-spacing:.05em!important;text-transform:uppercase;
+  box-shadow:0 10px 26px rgba(42,8,11,.16)!important;text-decoration:none;transition:transform .25s,box-shadow .25s}
+html body .sl-cta:hover,
+html body .elementor-element-9ca2f20 .elementor-button:hover,
+html body .elementor-element-4cad72be .elementor-button:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(42,8,11,.22)!important}
+html body .sl-cta:focus-visible,
+html body .elementor-element-9ca2f20 .elementor-button:focus-visible,
+html body .elementor-element-4cad72be .elementor-button:focus-visible{outline:2px solid #8e1f27;outline-offset:3px}
+/* círculo branco com a seta */
+.sl-cta-ico{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:#f7f7f7;color:#090f15;display:flex;align-items:center;justify-content:center}
+.sl-cta-ico svg{width:18px;height:18px;transition:transform .25s}
+.sl-cta:hover .sl-cta-ico svg{transform:translate(2px,-2px)}
+html body .elementor-element-9ca2f20 .elementor-button-content-wrapper,
+html body .elementor-element-4cad72be .elementor-button-content-wrapper{gap:14px!important;align-items:center}
+html body .elementor-4041 .elementor-element.elementor-element-9ca2f20 .elementor-button-icon svg,
+html body .elementor-4041 .elementor-element.elementor-element-4cad72be .elementor-button-icon svg{width:38px!important;height:38px!important;display:block}
+html body .elementor-element-9ca2f20 .elementor-button-text,
+html body .elementor-element-4cad72be .elementor-button-text{font-size:14px!important;line-height:1!important}
+/* na hero: mesmo CTA; o "Ver ambientes" acompanha a altura */
+html body .sl-hero .sl-hbtn.sl-cta{width:auto;padding:8px 8px 8px 26px;font-size:14px}
+html body .sl-hero .sl-hbtn-contorno{min-height:54px;padding-top:0;padding-bottom:0}
+@media (max-width:767px){
+  html body .sl-cta,
+  html body .elementor-element-9ca2f20 .elementor-button,
+  html body .elementor-element-4cad72be .elementor-button{padding:7px 7px 7px 22px!important;font-size:13px!important;gap:12px}
+  html body .elementor-element-9ca2f20 .elementor-button-text,
+  html body .elementor-element-4cad72be .elementor-button-text{font-size:13px!important}
+  .sl-cta-ico{flex-basis:34px;width:34px;height:34px}
+  html body .elementor-4041 .elementor-element.elementor-element-9ca2f20 .elementor-button-icon svg,
+  html body .elementor-4041 .elementor-element.elementor-element-4cad72be .elementor-button-icon svg{width:34px!important;height:34px!important}
+  html body .sl-hero .sl-hbtn.sl-cta{width:auto;padding:7px 7px 7px 22px;font-size:13px}
+}
+</style>`);
+// ---------- "Como chegar" (3d9f8460) — 01/12: fundo vinho no lugar da foto, card vinho escuro (cor mantida) com contraste, CTA dourado padrão ----------
+$('head').append(`<style id="sl-chegar-css">
+/* (01/12) fundo igual ao do rodapé: quase preto com brilho vermelho no canto */
+html body .elementor-element.elementor-element-3d9f8460:not(.elementor-motion-effects-element-type-background){
+  background-color:#1c0507!important;background-image:radial-gradient(ellipse 50% 70% at 0% 0%,rgba(122,26,32,.4),transparent 70%)!important}
+html body .elementor-4041 .elementor-element.elementor-element-648d144f{background:transparent!important;border:0!important;box-shadow:none!important}
+/* CTA "Como chegar" no padrão dourado do site */
+html body .elementor-element-d5026b .elementor-button{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:0;
+  padding:8px 8px 8px 26px!important;border:0!important;border-radius:999px!important;
+  background:linear-gradient(90deg,#f0cd97,#feede0,#f3daa5)!important;color:#1e1e1e!important;
+  font-family:Montserrat,sans-serif!important;font-size:14px!important;font-weight:700!important;line-height:1!important;letter-spacing:.05em!important;text-transform:uppercase;
+  box-shadow:0 10px 26px rgba(18,3,5,.35)!important;text-decoration:none;transition:transform .25s,box-shadow .25s}
+html body .elementor-element-d5026b .elementor-button:hover{transform:translateY(-2px)}
+html body .elementor-element-d5026b .elementor-button:focus-visible{outline:2px solid #e2c08f;outline-offset:3px}
+html body .elementor-element-d5026b .elementor-button-content-wrapper{gap:14px!important;align-items:center}
+html body .elementor-4041 .elementor-element.elementor-element-d5026b .elementor-button-icon svg{width:38px!important;height:38px!important;display:block}
+html body .elementor-element-d5026b .elementor-button-text{font-size:14px!important;line-height:1!important}
+@media (max-width:767px){
+  html body .elementor-element-d5026b .elementor-button{padding:7px 7px 7px 22px!important;font-size:13px!important;gap:12px}
+  html body .elementor-element-d5026b .elementor-button-text{font-size:13px!important}
+  html body .elementor-4041 .elementor-element.elementor-element-d5026b .elementor-button-icon svg{width:34px!important;height:34px!important}
+}
+</style>`);
+$('body').append('\n<script src="saolucas.js"></script>\n');
+// ---------- Localização (3d9f8460) — 01/12: formato da referência: texto à esquerda, mapa dourado com linhas até o pino ----------
+{
+  const PX = 542, PY = 513; // pino no Frame-45-3.webp (1012x897)
+  const pts = [[495,95],[690,205],[880,285],[975,430],[985,575],[905,715],[770,805],[560,850],[340,835],[190,715],[55,525],[175,420],[330,270],[585,255],[810,620],[300,585]];
+  const curvas = pts.map(([x, y], i) => {
+    const mx = (x + PX) / 2, my = (y + PY) / 2, dx = PX - x, dy = PY - y, k = (i % 2 ? 0.22 : -0.22);
+    const cx = (mx - dy * k).toFixed(0), cy = (my + dx * k).toFixed(0);
+    return `<path d="M${x} ${y}Q${cx} ${cy} ${PX} ${PY}"/><circle cx="${x}" cy="${y}" r="5"/>`;
+  }).join('');
+  const pin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const tel = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.3 4-2 1.3a11 11 0 0 0 4.7 4.7l1.3-2 4 1.3v2.6A2 2 0 0 1 16.4 17.5 14 14 0 0 1 4.5 5.6 2 2 0 0 1 6.6 3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const estrela = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.5l-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const fab = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5v-9l5 3v-3l5 3v-3l5 3v6zM3.5 20.5h17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const seta = '<span class="sl-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 15.5l7-7M10 8.5h5.5V14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  W('648d144f').replaceWith(`
+<div class="sl-loc">
+  <div class="sl-loc-txt">
+    <p class="sl-loc-selo">Localização</p>
+    <h2>Estamos em <span>Contagem/MG</span></h2>
+    <p class="sl-loc-forte">Venha conhecer o nosso showroom no bairro Arcádia.</p>
+    <p class="sl-loc-p">A Marcenaria São Lucas é indústria e comércio de móveis de alto padrão. Há 25 anos o nosso compromisso é levar qualidade, tradição e exclusividade para a sua casa.</p>
+    <ul class="sl-loc-dados">
+      <li>${pin}<span>Aníbal Macedo, 730 – Arcádia<br>Contagem/MG – CEP 32041-370</span></li>
+      <li>${tel}<a href="tel:+553133967138">(31) 3396-7138</a></li>
+    </ul>
+    <a class="sl-cta sl-loc-cta" href="${MAPS}" target="_blank" rel="noopener"><span class="sl-cta-txt">Como chegar</span>${seta}</a>
+    <ul class="sl-loc-tags"><li>${fab}Fabricação própria</li><li>${estrela}25 anos de tradição</li></ul>
+  </div>
+  <div class="sl-loc-mapa">
+    <img src="assets/faiol.com/wp-content/uploads/2025/10/Frame-45-3.webp" alt="Mapa de Contagem/MG com a localização da Marcenaria São Lucas" width="1012" height="897" loading="lazy">
+    <svg class="sl-loc-linhas" viewBox="0 0 1012 897" aria-hidden="true">${curvas}</svg>
+    <div class="sl-loc-etiq">${pin}<span>Aníbal Macedo, 730<br>Arcádia, Contagem/MG</span></div>
+  </div>
+</div>`);
+  $('head').append(`<style id="sl-loc-css">
+html body .elementor-element.elementor-element-3d9f8460{padding:110px 24px!important}
+.sl-loc{width:100%;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;font-family:Montserrat,sans-serif;color:#fff}
+.sl-loc-selo{display:inline-block;margin:0 0 22px;padding:8px 16px;border-radius:8px;border:1px solid rgba(226,192,143,.35);background:rgba(255,255,255,.04);
+  font-size:11px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#e2c08f}
+.sl-loc h2{margin:0 0 20px;font-family:"Royal Castle",Georgia,serif;font-weight:400;text-transform:uppercase;color:#fff;font-size:clamp(32px,3.4vw,48px);line-height:1.08}
+.sl-loc h2 span{display:block;background:linear-gradient(90deg,#f0cd97,#feede0,#f3daa5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sl-loc-forte{margin:0 0 14px;font-size:16px;font-weight:700;color:#fff}
+.sl-loc-p{margin:0 0 26px;max-width:470px;font-size:15px;line-height:1.65;color:rgba(255,255,255,.78)}
+.sl-loc-dados{list-style:none;margin:0 0 30px;padding:0;display:grid;gap:14px}
+.sl-loc-dados li{display:flex;gap:14px;align-items:center;font-size:14px;line-height:1.5;color:rgba(255,255,255,.82)}
+.sl-loc-dados svg{flex:0 0 22px;width:22px;height:22px;color:#e2c08f}
+.sl-loc-dados a{color:#e2c08f;font-weight:600;text-decoration:none}
+.sl-loc-dados a:hover{text-decoration:underline}
+.sl-loc-tags{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.sl-loc-tags li{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.72)}
+.sl-loc-tags svg{width:16px;height:16px;color:#e2c08f}
+.sl-loc-mapa{position:relative;width:100%;max-width:560px;justify-self:end}
+.sl-loc-mapa img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 40px rgba(0,0,0,.35))}
+.sl-loc-linhas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sl-loc-linhas path{fill:none;stroke:#4f1015;stroke-opacity:.55;stroke-width:2.2;stroke-dasharray:7 7;animation:sl-loc-fluxo 1.6s linear infinite}
+.sl-loc-linhas circle{fill:#4f1015;fill-opacity:.7}
+@keyframes sl-loc-fluxo{to{stroke-dashoffset:-14}}
+@media (prefers-reduced-motion:reduce){.sl-loc-linhas path{animation:none}}
+.sl-loc-etiq{position:absolute;left:57%;top:57%;transform:translate(26px,-50%);display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
+  background:rgba(42,8,11,.92);border:1px solid rgba(226,192,143,.35);box-shadow:0 12px 26px rgba(0,0,0,.3);font-size:11px;line-height:1.4;color:#fff;white-space:nowrap}
+.sl-loc-etiq svg{flex:0 0 18px;width:18px;height:18px;color:#e2c08f}
+@media (max-width:1024px){
+  .sl-loc{grid-template-columns:1fr;gap:48px}
+  .sl-loc-mapa{justify-self:center}
+}
+@media (max-width:767px){
+  html body .elementor-element.elementor-element-3d9f8460{padding:70px 20px!important}
+  .sl-loc{text-align:left}
+  .sl-loc-p{font-size:14px}
+  .sl-loc-etiq{left:auto;right:4%;top:auto;bottom:-14px;transform:none;font-size:10px;padding:8px 11px}
+}
+</style>`);
+}
+
+// (01/12) rodapé no topo da Localização: a seção cinza de cima (depoimentos, #f2f2f2) desce uma "aba" curva sobre o fundo escuro, com a pílula dourada e a seta
+W('3d9f8460').prepend(`
+  <svg class="sl-loc-aba" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -2H0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0H222V-2Z"/><path d="M0 0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0Z"/></svg>
+  <a class="sl-db-rolar sl-loc-rolar" href="#localizacao" aria-label="Ir para a localização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
+$('head').append(`<style id="sl-loc-aba-css">
+html body .elementor-element.elementor-element-3d9f8460{position:relative;z-index:4;overflow:visible!important}
+.sl-loc-aba{position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:220px;height:46px;fill:#f2f2f2;display:block;overflow:visible;pointer-events:none;z-index:2}
+html body .sl-loc-rolar{top:-18px;bottom:auto;background:#f2f2f2}
+html body .sl-loc-rolar:hover{background:#c9a46a}
+@media (max-width:767px){
+  .sl-loc-aba{width:170px;height:36px}
+  html body .sl-loc-rolar{top:-16px;bottom:auto}
+}
+</style>`);
+
+// (01/12) rodapé (aba) também no topo do rodapé final: a seção branca de dúvidas desce a aba curva sobre o fundo escuro, com a pílula e a seta
+$('.sl-rod').attr('id', 'rodape').prepend(`
+  <svg class="sl-rod-aba" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -2H0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0H222V-2Z"/><path d="M0 0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0Z"/></svg>
+  <a class="sl-db-rolar sl-rod-rolar" href="#rodape" aria-label="Ir para o rodapé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
+$('head').append(`<style id="sl-rod-aba-css">
+html body .sl-rod{position:relative;z-index:4}
+.sl-rod-aba{position:absolute;left:50%;top:-1px;transform:translateX(-50%);width:220px;height:46px;fill:#fff;display:block;overflow:visible;pointer-events:none;z-index:2}
+html body .sl-rod-rolar{top:-18px;bottom:auto}
+@media (max-width:767px){
+  .sl-rod-aba{width:170px;height:36px}
+  html body .sl-rod-rolar{top:-16px;bottom:auto}
+}
+</style>`);
+
+// ---------- (01/12) site dinâmico, no estilo do modelo de referência: barra de progresso, entradas ao rolar com atraso em cascata,
+// fotos reveladas com "cortina", frase que acende palavra por palavra, brilho e pulso nos CTAs, pino pulsando no mapa, parallax na hero ----------
+$('head').append(`<script>document.documentElement.classList.add('sl-js')</script>`);
+$('body').prepend('<div class="sl-progresso" aria-hidden="true"></div>');
+$('.sl-loc-mapa').append('<span class="sl-loc-pulso" aria-hidden="true"></span>');
+$('head').append(`<style id="sl-motion-css">
+:root{--sl-ease:cubic-bezier(.2,.7,.2,1)}
+.sl-progresso{position:fixed;inset:0 0 auto;height:3px;z-index:1001;background:linear-gradient(90deg,#c9a46a,#f3daa5,#feede0);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+/* entrada: sobe e aparece */
+.sl-js [data-sl-rev]{opacity:0;transform:translateY(14px);transition:opacity .7s var(--sl-ease),transform .7s var(--sl-ease);transition-delay:var(--d,0s)}
+.sl-js [data-sl-rev].sl-in{opacity:1;transform:none}
+/* fotos: cortina que abre de baixo para cima + zoom saindo */
+.sl-js [data-sl-clip]{clip-path:inset(35% 0 0 0 round var(--r,0px));opacity:0;transition:clip-path .9s var(--sl-ease),opacity .7s var(--sl-ease);transition-delay:var(--d,0s)}
+.sl-js [data-sl-clip] img{transform:scale(1.05);transition:transform 1.2s var(--sl-ease)!important;transition-delay:var(--d,0s)!important}
+.sl-js [data-sl-clip].sl-in{clip-path:inset(0 0 0 0 round var(--r,0px));opacity:1}
+.sl-js [data-sl-clip].sl-in img{transform:scale(1)}
+.sl-js [data-sl-clip].sl-in:hover img{transform:scale(1.03);transition-delay:0s!important}
+/* hero: entrada em cascata ao abrir a página */
+@keyframes sl-sobe{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sl-hero-txt>*{animation:sl-sobe .8s var(--sl-ease) both}
+.sl-hero-txt>:nth-child(1){animation-delay:.1s}.sl-hero-txt>:nth-child(2){animation-delay:.25s}.sl-hero-txt>:nth-child(3){animation-delay:.45s}
+.sl-hero-txt>:nth-child(4){animation-delay:.6s}.sl-hero-txt>:nth-child(5){animation-delay:.75s}.sl-hero-txt>:nth-child(6){animation-delay:.9s}
+html body .sl-hero.sl-hero-noite{background-position-y:calc(50% + var(--py,0px))}
+/* CTAs: reflexo que atravessa o botão + pulso dourado no botão da hero */
+@keyframes sl-brilho{0%,55%{left:-60%}100%{left:130%}}
+@keyframes sl-pulso{0%{box-shadow:0 0 0 0 rgba(240,205,151,.55)}70%{box-shadow:0 0 0 10px rgba(240,205,151,0)}100%{box-shadow:0 0 0 0 rgba(240,205,151,0)}}
+html body .sl-cta,html body .elementor-element-9ca2f20 .elementor-button,html body .elementor-element-4cad72be .elementor-button{position:relative;overflow:hidden;isolation:isolate}
+html body .sl-cta::after,html body .elementor-element-9ca2f20 .elementor-button::after,html body .elementor-element-4cad72be .elementor-button::after{
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;z-index:1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:sl-brilho 6s ease-in-out infinite}
+html body .sl-hero .sl-cta{animation:sl-pulso 3.2s ease-out 2s infinite}
+/* cards: levantam no hover */
+.sl-dif-card{transition:opacity .9s var(--sl-ease),transform .6s var(--sl-ease),box-shadow .6s var(--sl-ease)}
+html body .sl-dif-card:hover,.sl-js .sl-dif-card[data-sl-rev].sl-in:hover{transform:translateY(-3px);box-shadow:0 30px 60px -34px rgba(42,8,11,.45)}
+/* frase que acende palavra por palavra conforme rola */
+.sl-pal{opacity:.4;transition:opacity .35s}
+.sl-pal.sl-on{opacity:1}
+/* pino do mapa pulsando */
+.sl-loc-pulso{position:absolute;left:53.6%;top:57.2%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;
+  border:2px solid rgba(255,255,255,.85);animation:sl-onda 2.2s ease-out infinite}
+@keyframes sl-onda{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .sl-js [data-sl-rev],.sl-js [data-sl-clip]{opacity:1;transform:none;clip-path:none;transition:none}
+  .sl-js [data-sl-clip] img{transform:none}
+  .sl-hero-txt>*,html body .sl-hero .sl-cta,.sl-loc-pulso{animation:none}
+  html body .sl-cta::after,html body .elementor-element-9ca2f20 .elementor-button::after,html body .elementor-element-4cad72be .elementor-button::after{display:none}
+  .sl-pal{opacity:1}
+}
+</style>`);
+$('body').append(`<script id="sl-motion-js">
+(() => {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const marca = (sel, attr, passo = .09) => document.querySelectorAll(sel).forEach(el => {
+    if (el.closest('.elementor-invisible') || el.hasAttribute('data-sl-rev') || el.hasAttribute('data-sl-clip')) return;
+    const irmaos = [...el.parentElement.children].filter(c => c.matches(sel));
+    el.setAttribute(attr, '');
+    el.style.setProperty('--d', (Math.min(irmaos.indexOf(el), 4) * passo * .7).toFixed(2) + 's');
+  });
+  marca('.sl-amb-topo > *, .sl-dq-topo > *, .sl-dif-topo > *, .sl-dif-destaque, .sl-dif-card, .sl-loc-txt > *, .sl-loc-mapa, .sl-rod-in > *', 'data-sl-rev');
+  marca('[data-id="7c6c04db"] .e-n-accordion-item', 'data-sl-rev', .07);
+  marca('.sl-amb-card, .sl-dq-card', 'data-sl-clip', .12);
+  document.querySelectorAll('[data-sl-clip]').forEach(el => el.style.setProperty('--r', getComputedStyle(el).borderTopLeftRadius));
+  const alvos = document.querySelectorAll('[data-sl-rev], [data-sl-clip]');
+  if (calmo || !('IntersectionObserver' in window)) alvos.forEach(el => el.classList.add('sl-in'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('sl-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    alvos.forEach(el => io.observe(el));
+  }
+  const frase = document.querySelector('.sl-dif-desc');
+  let palavras = [];
+  if (frase && !calmo) {
+    const quebra = no => [...no.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        n.textContent.split(/(\\s+)/).forEach(p => {
+          if (!p) return;
+          if (/^\\s+$/.test(p)) f.append(p);
+          else { const s = document.createElement('span'); s.className = 'sl-pal'; s.textContent = p; f.append(s); }
+        });
+        n.replaceWith(f);
+      } else if (n.nodeType === 1) quebra(n);
+    });
+    quebra(frase);
+    palavras = [...frase.querySelectorAll('.sl-pal')];
+  }
+  const avanco = (el, ini = .9, fim = .45) => { const r = el.getBoundingClientRect(), h = innerHeight; return Math.min(1, Math.max(0, (h * ini - r.top) / (h * (ini - fim) + r.height))); };
+  const barra = document.querySelector('.sl-progresso'), hero = document.querySelector('.sl-hero');
+  let pedido = false;
+  const aoRolar = () => {
+    pedido = false;
+    const doc = document.documentElement;
+    barra.style.transform = 'scaleX(' + (scrollY / (doc.scrollHeight - innerHeight) || 0) + ')';
+    if (calmo) return;
+    if (hero && scrollY < innerHeight * 1.2) hero.style.setProperty('--py', (scrollY * .12).toFixed(1) + 'px');
+    if (palavras.length) { const n = Math.round(avanco(frase) * palavras.length); palavras.forEach((p, i) => p.classList.toggle('sl-on', i < n)); }
+  };
+  const agenda = () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } };
+  addEventListener('scroll', agenda, { passive: true });
+  addEventListener('resize', agenda);
+  aoRolar();
+})();
+</script>`);
+
+// (01/12) card do "Veja por que escolher" mais afastado da aba que desce da seção de cima
+$('head').append('<style id="sl-porque-espaco">html body .elementor-element.elementor-element-48c5f8e7 > .e-con-inner{padding-top:130px!important}@media (max-width:767px){html body .elementor-element.elementor-element-48c5f8e7 > .e-con-inner{padding-top:76px!important}}</style>');
+let out = $.html().replace(/url\("https:\/\/faiol\.com[^"]*"\)/g, 'url("data:,")');
+fs.writeFileSync(path.join(root, 'index.html'), out);
+console.log('ok');

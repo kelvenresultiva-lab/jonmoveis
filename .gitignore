@@ -1,0 +1,7 @@
+# arquivos de trabalho (não fazem parte do site publicado)
+.claude/
+original-empacotado.html
+# index.faiol.html (base do gerador: versionada aqui)
+index.saolucas-v2.html
+saolucas.css
+ferramentas/node_modules/

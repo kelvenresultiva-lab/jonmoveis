@@ -1,0 +1,47 @@
+{
+ "builders": [
+  "wordpress"
+ ],
+ "libraries": [
+  {
+   "name": "jquery",
+   "version": "3.7.1",
+   "sources": [
+    "página",
+    "https://faiol.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"
+   ]
+  },
+  {
+   "name": "swiper",
+   "version": "8.4.5",
+   "sources": [
+    "página",
+    "embutido em https://faiol.com/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min.js?ver=8.4.5"
+   ]
+  }
+ ],
+ "runtime": {
+  "contexts": {},
+  "wasm": 0,
+  "workers": 1,
+  "webgpu": false,
+  "shadowRoots": 0,
+  "canvases": 0
+ },
+ "cssFeatures": [],
+ "fonts": {
+  "families": [
+   "Montserrat",
+   "Royal Castle"
+  ],
+  "sources": [
+   "self-hosted"
+  ]
+ },
+ "videos": [],
+ "files": {
+  "text": 51,
+  "font": 7,
+  "image": 128
+ }
+}

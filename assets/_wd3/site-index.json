@@ -1,0 +1,3575 @@
+{
+ "version": 1,
+ "tool": "wd3 0.1.0",
+ "captureId": "faiol.com-997a10aa",
+ "capturedAt": "2026-11-30T23:13:52+00:00",
+ "entry": {
+  "url": "https://faiol.com/",
+  "path": "/",
+  "search": "",
+  "file": "assets/faiol.com/index.html",
+  "contentType": "text/html; charset=UTF-8"
+ },
+ "blocked": [
+  "^https?://([^/?#]+\\.)?(google\\-analytics\\.com|analytics\\.google\\.com|googletagmanager\\.com|googleadservices\\.com|doubleclick\\.net|googlesyndication\\.com|googleoptimize\\.com|connect\\.facebook\\.net|bat\\.bing\\.com|snap\\.licdn\\.com|px\\.ads\\.linkedin\\.com|analytics\\.tiktok\\.com|ct\\.pinterest\\.com|static\\.ads\\-twitter\\.com|analytics\\.twitter\\.com|tr\\.snapchat\\.com|sc\\-static\\.net|mc\\.yandex\\.ru|hotjar\\.com|hotjar\\.io|clarity\\.ms|cdn\\.segment\\.com|api\\.segment\\.io|cdn\\.mxpnl\\.com|api\\-js\\.mixpanel\\.com|api\\.mixpanel\\.com|api\\.amplitude\\.com|api2\\.amplitude\\.com|api\\-secure\\.amplitude\\.com|api\\-sr\\.amplitude\\.com|sr\\-client\\-cfg\\.amplitude\\.com|plausible\\.io|cloud\\.umami\\.is|analytics\\.umami\\.is|static\\.cloudflareinsights\\.com|cloudflareinsights\\.com|vitals\\.vercel\\-insights\\.com|browser\\-intake\\-datadoghq\\.com|browser\\-intake\\-datadoghq\\.eu|js\\-agent\\.newrelic\\.com|bam\\.nr\\-data\\.net|bam\\-cell\\.nr\\-data\\.net|fullstory\\.com|script\\.crazyegg\\.com|mouseflow\\.com|smartlook\\.com|heapanalytics\\.com|i\\.posthog\\.com|stats\\.wp\\.com|pixel\\.wp\\.com|promotekit\\.com|ingest\\.sentry\\.io|ingest\\.us\\.sentry\\.io|ingest\\.de\\.sentry\\.io|widget\\.intercom\\.io|js\\.intercomcdn\\.com|api\\-iam\\.intercom\\.io|js\\.hs\\-scripts\\.com|js\\.hs\\-analytics\\.net|js\\.hs\\-banner\\.com|js\\.hscollectedforms\\.net|js\\.usemessages\\.com|track\\.hubspot\\.com|client\\.crisp\\.chat|embed\\.tawk\\.to|js\\.driftt\\.com|static\\.zdassets\\.com|ekr\\.zdassets\\.com|cdn\\.cookielaw\\.org|geolocation\\.onetrust\\.com|consent\\.cookiebot\\.com|consentcdn\\.cookiebot\\.com|app\\.usercentrics\\.eu|api\\.usercentrics\\.eu|cdn\\.iubenda\\.com|cmp\\.osano\\.com|cdn\\.termly\\.io)(:\\d+)?([/?#]|$)",
+  "/rpc/increment_shared_code_views",
+  "^https?://(umami|analytics|stats|plausible)\\.[^/]+/(api/send|api/collect|api/event|script\\.js)",
+  "/g/c(ollect)?\\?v=2&",
+  "sentry\\.io/api/\\d+/(envelope|store)",
+  "/api/meta-capi",
+  "^https?://(leadtracker|tracking|track|events?|collect)\\.[^/]+/",
+  "^https?://a\\.vturb\\.com/",
+  "facebook\\.com/tr[/?]",
+  "/_vercel/(speed-)?insights/",
+  "/cdn-cgi/rum",
+  "/cdn-cgi/challenge-platform/",
+  "google\\.com/(pagead|ads)/"
+ ],
+ "volatileParams": [
+  "v",
+  "_rsc",
+  "dpl",
+  "_",
+  "t",
+  "ts",
+  "timestamp",
+  "cb",
+  "cachebust",
+  "cacheBust",
+  "nocache",
+  "rnd",
+  "rand",
+  "random",
+  "_t"
+ ],
+ "entries": [
+  {
+   "url": "https://faiol.com/",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/html; charset=UTF-8",
+   "headers": {
+    "content-type": "text/html; charset=UTF-8",
+    "priority": "u=0,i"
+   },
+   "resourceType": "document",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/index.html",
+   "size": 308057,
+   "modes": [
+    "navigate"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/elementor/css/post-8.css?ver=1796057398",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/elementor/css/post-8__q48fe66af.css",
+   "size": 1295,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/elementor/css/post-4041.css?ver=1796057398",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/elementor/css/post-4041__q48fe66af.css",
+   "size": 180324,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/omgf/elementor-gf-local-montserrat-mod-o78wu/montserrat-normal-latin.woff2?ver=1743788919",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/woff2",
+   "headers": {
+    "content-type": "font/woff2",
+    "priority": "u=1,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-montserrat-mod-o78wu/montserrat-normal-latin__q99aae1fe.woff2",
+   "size": 37956,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-300.woff2?ver=1743788919",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/woff2",
+   "headers": {
+    "content-type": "font/woff2",
+    "priority": "u=1,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-300__q99aae1fe.woff2",
+   "size": 38696,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-400.woff2?ver=1743788919",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/woff2",
+   "headers": {
+    "content-type": "font/woff2",
+    "priority": "u=1,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-400__q99aae1fe.woff2",
+   "size": 34924,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-700.woff2?ver=1743788919",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/woff2",
+   "headers": {
+    "content-type": "font/woff2",
+    "priority": "u=1,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-ubuntu-mod-bw74x/ubuntu-normal-latin-700__q99aae1fe.woff2",
+   "size": 29844,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-includes/js/jquery/jquery.min.js?ver=3.7.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=1,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-includes/js/jquery/jquery.min__qc8a53ae4.js",
+   "size": 87553,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-34-12.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=2,i",
+    "x-webp-express": "Redirected directly to existing webp"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-34-12.png",
+   "size": 12006,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Logo-1-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Logo-1-1.png",
+   "size": 16550,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-33-2-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=2,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-33-2-1.webp",
+   "size": 60556,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Imagem-01-Capa-1-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=2,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Imagem-01-Capa-1-2.webp",
+   "size": 61130,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961-6.webp",
+   "size": 24266,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962-6.webp",
+   "size": 14568,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956-4.webp",
+   "size": 17112,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958-6.webp",
+   "size": 16462,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957-6.webp",
+   "size": 17786,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955-4.webp",
+   "size": 19658,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960-6.webp",
+   "size": 20842,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956-6.webp",
+   "size": 23894,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955-6.webp",
+   "size": 23568,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954-4.webp",
+   "size": 17980,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954-6.webp",
+   "size": 24654,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959-6.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959-6.webp",
+   "size": 24230,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957-4.webp",
+   "size": 35550,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Imagem-01-Capa-2-scaled-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Imagem-01-Capa-2-scaled-1.webp",
+   "size": 80942,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-includes/js/jquery/jquery-migrate.min__qed1ec5e4.js",
+   "size": 13577,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/happy-elementor-addons/assets/vendor/dom-purify/purify.min.js?ver=3.1.6",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/happy-elementor-addons/assets/vendor/dom-purify/purify.min__q626b1f18.js",
+   "size": 22305,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Prefeitura-de-Itu.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Prefeitura-de-Itu.png",
+   "size": 5993,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Fazenda-Boa-Vista.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Fazenda-Boa-Vista.png",
+   "size": 2714,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Fazenda-da-Grama.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Fazenda-da-Grama.png",
+   "size": 9102,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Quinta-da-Baroneza.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Quinta-da-Baroneza.png",
+   "size": 2862,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-48-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-48-1.png",
+   "size": 8681,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-49-3.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-49-3.png",
+   "size": 8985,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Bouganville.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Bouganville.png",
+   "size": 3898,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Momentum.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Momentum.png",
+   "size": 5781,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-56.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-56.png",
+   "size": 6881,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-54-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-54-1.png",
+   "size": 7675,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/perfmatters/vendor/instant-page/instantpage.js?ver=2.0.2",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/perfmatters/vendor/instant-page/instantpage__q7a950cca.js",
+   "size": 2892,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-includes/js/dist/i18n.min__q60189b8e.js",
+   "size": 5791,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-58-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-58-1.png",
+   "size": 7769,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min.js?ver=3.32.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/js/webpack-pro.runtime.min__q7764b4dc.js",
+   "size": 6248,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Rectangle-6-scaled-1.jpg",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=1,i",
+    "x-webp-express": "Redirected directly to existing webp"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Rectangle-6-scaled-1.jpg",
+   "size": 8436,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=3.32.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/js/frontend.min__q7764b4dc.js",
+   "size": 24288,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Vila-Real-de-Itu.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Vila-Real-de-Itu.png",
+   "size": 3736,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-52-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-52-1.png",
+   "size": 8590,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-51-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-51-1.png",
+   "size": 7668,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-includes/js/dist/hooks.min__q158a3452.js",
+   "size": 5107,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Alphaville.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Alphaville.png",
+   "size": 3667,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-55-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-55-1.png",
+   "size": 7252,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-57-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-57-1.png",
+   "size": 8210,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957.webp",
+   "size": 25094,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958-4.webp",
+   "size": 16526,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955.webp",
+   "size": 25372,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954.webp",
+   "size": 23348,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956.webp",
+   "size": 21118,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959-4.webp",
+   "size": 34268,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955-5.webp",
+   "size": 13866,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Frame-59-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Frame-59-1.png",
+   "size": 9962,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/happy-elementor-addons/assets/js/extension-reading-progress-bar.min.js?ver=3.21.2",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/happy-elementor-addons/assets/js/extension-reading-progress-bar.min__q266757c8.js",
+   "size": 1359,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961-4.webp",
+   "size": 19460,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960-4.webp",
+   "size": 20230,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-87-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-87-1.webp",
+   "size": 35120,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961.webp",
+   "size": 23042,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-includes/js/jquery/ui/core.min__qf16cc6b0.js",
+   "size": 18674,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-35-6.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i",
+    "x-webp-express": "Redirected directly to existing webp"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-35-6.png",
+   "size": 10234,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/webpack.runtime.min__qdb56ad63.js",
+   "size": 5722,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959.webp",
+   "size": 32036,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954-5.webp",
+   "size": 23974,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957-5.webp",
+   "size": 26118,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955-1.webp",
+   "size": 25798,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/frontend.min__qdb56ad63.js",
+   "size": 31928,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961-2.webp",
+   "size": 15594,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960-2.webp",
+   "size": 16740,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Royal-Castle-SemiBold.ttf",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/ttf",
+   "headers": {
+    "content-type": "font/ttf",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Royal-Castle-SemiBold.ttf",
+   "size": 130952,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/frontend-modules.min__qdb56ad63.js",
+   "size": 50602,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962-2.webp",
+   "size": 15172,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957-1.webp",
+   "size": 16966,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/happy-elementor-addons/assets/js/happy-addons.min.js?ver=3.21.2",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/happy-elementor-addons/assets/js/happy-addons.min__q266757c8.js",
+   "size": 31799,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962-5.webp",
+   "size": 27786,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956-1.webp",
+   "size": 15814,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959-1.webp",
+   "size": 21948,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956-5.webp",
+   "size": 20956,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/11/Saint-Patrick.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/11/Saint-Patrick.png.webp",
+   "size": 12948,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962.webp",
+   "size": 21692,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959-2.webp",
+   "size": 23244,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40959-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40959-5.webp",
+   "size": 17706,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954-1.webp",
+   "size": 20304,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958-2.webp",
+   "size": 26400,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961-1.webp",
+   "size": 20744,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960.webp",
+   "size": 33814,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962-1.webp",
+   "size": 19934,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Terras-de-Sao-Jose.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Terras-de-Sao-Jose.png",
+   "size": 21906,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40961-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40961-5.webp",
+   "size": 23654,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958.webp",
+   "size": 26878,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40962-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40962-3.png.webp",
+   "size": 34596,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40956-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40956-2.webp",
+   "size": 31820,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960-1.webp",
+   "size": 29478,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40957-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40957-2.webp",
+   "size": 27908,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40955-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40955-2.webp",
+   "size": 37804,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40960-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40960-5.webp",
+   "size": 39232,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40962-4.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40962-4.webp",
+   "size": 45238,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-53-1-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-53-1-1.webp",
+   "size": 51874,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958-1.webp",
+   "size": 27698,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40958-5.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40958-5.webp",
+   "size": 43186,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40956-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40956-7.png.webp",
+   "size": 54114,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40954-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40954-3.png.webp",
+   "size": 55884,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40958-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40958-3.png.webp",
+   "size": 90364,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40959-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40959-3.png.webp",
+   "size": 87754,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40954-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40954-7.png.webp",
+   "size": 65400,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40956-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40956-3.png.webp",
+   "size": 81192,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-40954-2.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-40954-2.webp",
+   "size": 45514,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-50-2-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-50-2-1.webp",
+   "size": 48560,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=3.32.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min__q7764b4dc.js",
+   "size": 44670,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40957-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40957-7.png.webp",
+   "size": 71434,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40955-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40955-7.png.webp",
+   "size": 64684,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40955-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40955-3.png.webp",
+   "size": 46870,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40958-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40958-7.png.webp",
+   "size": 45336,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40960-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40960-3.png.webp",
+   "size": 61872,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40961-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40961-3.png.webp",
+   "size": 90420,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Fazenda-Jequitiba.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Fazenda-Jequitiba.png",
+   "size": 42306,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40960-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40960-7.png.webp",
+   "size": 65476,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40957-3.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40957-3.png.webp",
+   "size": 46444,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40962-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40962-7.png.webp",
+   "size": 52426,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/11/Prefeitura-de-Sorocaba.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/11/Prefeitura-de-Sorocaba.png",
+   "size": 66357,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-42-2-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-42-2-1.webp",
+   "size": 59208,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40959-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40959-7.png.webp",
+   "size": 55338,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40961-7.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40961-7.png.webp",
+   "size": 45408,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min.js?ver=8.4.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min__qfd55fa22.js",
+   "size": 143709,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40963.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Rectangle-40963.png.webp",
+   "size": 76744,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/11/Portal-dos-Bandeirantes.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/11/Portal-dos-Bandeirantes.png.webp",
+   "size": 131340,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Royal-Castle-Medium.ttf",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/ttf",
+   "headers": {
+    "content-type": "font/ttf",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Royal-Castle-Medium.ttf",
+   "size": 133636,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Royal-Castle-Regular.ttf",
+   "method": "GET",
+   "status": 200,
+   "contentType": "font/ttf",
+   "headers": {
+    "content-type": "font/ttf",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "font",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Royal-Castle-Regular.ttf",
+   "size": 128504,
+   "modes": [
+    "cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Frame-53-2-1.png.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/webp-express/webp-images/uploads/2025/10/Frame-53-2-1.png.webp",
+   "size": 196492,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-22-2-scaled-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-22-2-scaled-1.webp",
+   "size": 183458,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-22-1-scaled-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-22-1-scaled-1.webp",
+   "size": 208774,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/share-link/share-link.min.js?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/share-link/share-link.min__qdb56ad63.js",
+   "size": 2752,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/dialog/dialog.min.js?ver=4.9.3",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/dialog/dialog.min__qfc784784.js",
+   "size": 11622,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/conditionals/dialog.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/conditionals/dialog.min__qdb56ad63.css",
+   "size": 16528,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/text-editor.45609661e409413f1cef.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/text-editor.45609661e409413f1cef.bundle.min.js",
+   "size": 1348,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/conditionals/lightbox.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/conditionals/lightbox.min__qdb56ad63.css",
+   "size": 11291,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/shared-frontend-handlers.03caa53373b56d3bab67.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/shared-frontend-handlers.03caa53373b56d3bab67.bundle.min.js",
+   "size": 8481,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/397f2d183c19202777d6.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/397f2d183c19202777d6.bundle.min.js",
+   "size": 23933,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/image-carousel.6167d20b95b33386757b.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/image-carousel.6167d20b95b33386757b.bundle.min.js",
+   "size": 408,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css?ver=8.4.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min__qfd55fa22.css",
+   "size": 16471,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/nested-accordion.294d40984397351fd0f5.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/nested-accordion.294d40984397351fd0f5.bundle.min.js",
+   "size": 9761,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/js/popup.f7b15b2ca565b152bf98.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/js/popup.f7b15b2ca565b152bf98.bundle.min.js",
+   "size": 752,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/js/form.5fb35271b8ba3fb1e7d6.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/js/form.5fb35271b8ba3fb1e7d6.bundle.min.js",
+   "size": 19784,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/js/lightbox.570c05c5a283cfb6b223.bundle.min.js",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript",
+    "priority": "u=3,i=?0"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/js/lightbox.570c05c5a283cfb6b223.bundle.min.js",
+   "size": 29145,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-32x32.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=1,i"
+   },
+   "resourceType": "other",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-32x32.png",
+   "size": 427,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-44-2.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-44-2.png",
+   "size": 1493,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-40-3.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-40-3.png",
+   "size": 1584,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-46.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-46.png",
+   "size": 1550,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-45-4.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-45-4.png",
+   "size": 1436,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-56.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-56.webp",
+   "size": 20362,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-55-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-55-1.webp",
+   "size": 31160,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-47-2.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-47-2.png",
+   "size": 1555,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-39-3-768x846.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-39-3-768x846.png",
+   "size": 9846,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-44-1.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-44-1.png",
+   "size": 5448,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-43-2.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-43-2.png",
+   "size": 26547,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Frame-57-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Frame-57-1.webp",
+   "size": 30462,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-48-1.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-48-1.webp",
+   "size": 97992,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2025/10/Frame-45-3.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2025/10/Frame-45-3.webp",
+   "size": 78318,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2026/01/Rectangle-409301-1536x1368.webp",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/webp",
+   "headers": {
+    "content-type": "image/webp",
+    "priority": "u=3,i"
+   },
+   "resourceType": "image",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2026/01/Rectangle-409301-1536x1368.webp",
+   "size": 288042,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/widget-image.min__qdb56ad63.css",
+   "size": 214,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/frontend.min__qdb56ad63.css",
+   "size": 54666,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/widget-heading.min__qdb56ad63.css",
+   "size": 560,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/themes/hello-elementor/assets/css/reset.css?ver=3.4.6",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/themes/hello-elementor/assets/css/reset__q25162b05.css",
+   "size": 5456,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/widget-icon-list.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/widget-icon-list.min__qdb56ad63.css",
+   "size": 10255,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/themes/hello-elementor/assets/css/header-footer.css?ver=3.4.6",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/themes/hello-elementor/assets/css/header-footer__q25162b05.css",
+   "size": 7182,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min.css?ver=4.7.0",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/font-awesome/css/font-awesome.min__qf4c94412.css",
+   "size": 30999,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/widget-image-carousel.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/widget-image-carousel.min__qdb56ad63.css",
+   "size": 342,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeIn.min__qdb56ad63.css",
+   "size": 77,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInRight.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInRight.min__qdb56ad63.css",
+   "size": 139,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min.css?ver=3.21.2",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/happy-elementor-addons/assets/fonts/style.min__q266757c8.css",
+   "size": 27324,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/conditionals/e-swiper.min__qdb56ad63.css",
+   "size": 5486,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor-pro/assets/css/widget-form.min.css?ver=3.32.1",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor-pro/assets/css/widget-form.min__q7764b4dc.css",
+   "size": 6798,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInUp.min__qdb56ad63.css",
+   "size": 130,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/css/widget-nested-accordion.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/css/widget-nested-accordion.min__qdb56ad63.css",
+   "size": 5206,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/themes/hello-elementor/assets/css/theme.css?ver=3.4.6",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/themes/hello-elementor/assets/css/theme__q25162b05.css",
+   "size": 5097,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/omgf/elementor-gf-local-montserrat-mod-o78wu/elementor-gf-local-montserrat-mod-o78wu.css?ver=1743788919",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/omgf/elementor-gf-local-montserrat-mod-o78wu/elementor-gf-local-montserrat-mod-o78wu__q99aae1fe.css",
+   "size": 934,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min.css?ver=4.0.5",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/css",
+   "headers": {
+    "content-type": "text/css",
+    "priority": "u=0,i=?0"
+   },
+   "resourceType": "stylesheet",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/elementor/assets/lib/animations/styles/fadeInLeft.min__qdb56ad63.css",
+   "size": 137,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/plugins/wp-rocket/assets/js/heartbeat.js?ver=3.24.3",
+   "method": "GET",
+   "status": 200,
+   "contentType": "text/javascript",
+   "headers": {
+    "content-type": "text/javascript"
+   },
+   "resourceType": "script",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/plugins/wp-rocket/assets/js/heartbeat__q530d5039.js",
+   "size": 0,
+   "modes": [
+    "no-cors"
+   ]
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-180x180.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png"
+   },
+   "resourceType": "other",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-180x180.png",
+   "size": 1458
+  },
+  {
+   "url": "https://faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-192x192.png",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png"
+   },
+   "resourceType": "other",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/wp-content/uploads/2021/12/cropped-Simbolo_2_PNG__1_-removebg-preview-192x192.png",
+   "size": 1518
+  },
+  {
+   "url": "https://faiol.com/favicon.ico",
+   "method": "GET",
+   "status": 200,
+   "contentType": "image/png",
+   "headers": {
+    "content-type": "image/png"
+   },
+   "resourceType": "other",
+   "passes": [
+    "desktop"
+   ],
+   "file": "assets/faiol.com/favicon.ico",
+   "size": 427
+  }
+ ],
+ "videos": {
+  "posters": {},
+  "onlineHosts": []
+ }
+}
