@@ -33,7 +33,12 @@ const FUNDO = '#11100e';
   // carrossel de projetos (cards em retrato)
   const dq = { 'dq-quarto-casal': 'quarto-casal_03', 'dq-cozinha-tv': 'lourdes_02', 'dq-painel': 'paineis_02', 'dq-adega': 'closet_02',
     'dq-cozinha': 'eldorado_08', 'dq-quarto-rock': 'quarto-rock_02', 'dq-closet': 'closet_05', 'dq-banheiro': 'eldorado_04' };
-  for (const [nome, foto] of Object.entries(dq)) await salva(sharp(F(foto)).resize(680), nome + '.webp');
+  // (01/12) fotos novas enviadas pelo usuário (fotos-catalogo/dq-*-novo.webp); as horizontais ficam com 960px de altura para o card em retrato
+  for (const nome of Object.keys(dq)) {
+    const arq = path.join(raiz, 'fotos-catalogo', nome + '-novo.webp');
+    const m = await sharp(arq).metadata();
+    await salva(sharp(arq).resize(m.width > m.height ? { height: 960 } : { width: 680 }), nome + '.webp');
+  }
   // tabela comparativa da seção "Veja por que escolher": gerada à parte por ferramentas/tabela.mjs
   // favicon
   fs.writeFileSync(path.join(OUT, 'icone.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#161412"/><g transform="translate(4 4)" fill="#d9b27c"><path d="M3 3h28v6H9v22H3z"/><rect x="12" y="12" width="25" height="25" fill="none" stroke="#d9b27c" stroke-width="3"/><rect x="17" y="17" width="15" height="15" opacity=".55"/></g></svg>');

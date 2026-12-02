@@ -507,7 +507,7 @@ html body .elementor-element.elementor-element-4536a33c{margin-top:0!important}
   const produtos = [
     ['img/jon/dq-quarto-casal.webp', 'Quarto com painel canaletado', 'Quarto de casal', '', '50% 60%'],
     ['img/jon/dq-cozinha-tv.webp', 'Cozinha e painel de TV integrados', 'Apartamento Lourdes', '', '50% 50%'],
-    ['img/jon/dq-painel.webp', 'Painel de TV com rack suspenso', 'Sala de estar', '', '50% 50%'],
+    ['img/jon/dq-painel.webp', 'Painel de TV com rack suspenso', 'Sala de estar', '', '42% 50%'],
     ['img/jon/dq-adega.webp', 'Adega e estante com ripado', 'Sala', '', '50% 55%'],
     ['img/jon/dq-cozinha.webp', 'Cozinha planejada com ilha', 'Apartamento Eldorado', '', '55% 55%'],
     ['img/jon/dq-quarto-rock.webp', 'Quarto com tema rock', 'Quarto de adolescente', '', '50% 50%'],
