@@ -45,15 +45,9 @@ const FUNDO = '#11100e';
   console.log('icone.svg');
 })();
 
-// (01/12) carrossel "Nossa estrutura" (abaixo da Localização): fotos da fábrica em retrato 3:4
-// (a fabrica_03 é print de status: corta o adesivo de cima e o relógio de baixo; a fabrica_02 fica de fora, é quase só tela de status)
+// (01/12) carrossel "Nossa estrutura" (abaixo da Localização): fotos novas da fábrica enviadas pelo usuário, em retrato 3:4
 (async () => {
-  const fs2 = [['fabrica_03', { left: 68, top: 300, width: 765, height: 1020 }], ['fabrica_04'], ['fabrica_07'], ['fabrica_08'], ['fabrica_09'], ['fabrica_10'], ['fabrica_06']];
-  for (let i = 0; i < fs2.length; i++) {
-    const [nome, corte] = fs2[i];
-    let img = sharp(F(nome));
-    if (corte) img = img.extract(corte);
-    await img.resize(720, 960, { fit: 'cover' }).webp({ quality: 78 }).toFile(path.join(OUT, `est-${String(i + 1).padStart(2, '0')}.webp`));
-  }
-  console.log('est-01..07.webp');
+  for (let i = 1; i <= 6; i++)
+    await sharp(path.join(raiz, 'fotos-catalogo', `est-0${i}-novo.webp`)).resize(720, 960, { fit: 'cover' }).webp({ quality: 80 }).toFile(path.join(OUT, `est-0${i}.webp`));
+  console.log('est-01..06.webp');
 })();

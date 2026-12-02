@@ -1290,13 +1290,12 @@ $('head').append('<style id="sl-porque-espaco">html body .elementor-element.elem
 {
   const pinIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
   const fotos = [
-    ['est-01', 'Vista geral da fábrica da Jon Móveis, com as bancadas de produção'],
-    ['est-02', 'Móveis brancos sendo montados na fábrica'],
-    ['est-03', 'Bancada de montagem na fábrica'],
-    ['est-04', 'Peças de móveis planejados em produção'],
-    ['est-05', 'Painel ripado e chapas prontas para a montagem'],
-    ['est-06', 'Fábrica da Jon Móveis vista do mezanino'],
-    ['est-07', 'Painel estofado de cabeceira em produção'],
+    ['est-01', 'Vista geral da fábrica da Jon Móveis, com as máquinas e bancadas'],
+    ['est-02', 'Fábrica da Jon Móveis vista do mezanino, com a equipe trabalhando'],
+    ['est-03', 'Módulos de cozinha montados na fábrica'],
+    ['est-04', 'Móveis prontos na fábrica, perto do portão de saída'],
+    ['est-05', 'Painel ripado e módulos prontos para a montagem'],
+    ['est-06', 'Painel estofado de cabeceira em produção'],
   ];
   W('3d9f8460').append(`
   <svg class="jm-loc-aba" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -2H0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0H222V-2Z"/><path d="M0 0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0Z"/></svg>
