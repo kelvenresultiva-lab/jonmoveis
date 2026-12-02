@@ -49,7 +49,7 @@ $('meta[property="og:url"], meta[property^="og:image"], meta[name^="twitter:"], 
 // (01/12) prévia do link (WhatsApp, redes): a hero mobile dentro de um celular, 1200x630
 {
   // (01/12) domínio provisório: confirmar quando o projeto na Vercel for criado
-  const SITE = 'https://jonmoveis.vercel.app/', OG = SITE + 'img/og-hero-mobile.jpg?v=1';
+  const SITE = 'https://jonmoveis.vercel.app/', OG = SITE + 'img/og-hero-desktop.jpg?v=2';
   $('head').append(`
 <meta property="og:url" content="${SITE}">
 <meta property="og:image" content="${OG}">
@@ -57,7 +57,7 @@ $('meta[property="og:url"], meta[property^="og:image"], meta[name^="twitter:"], 
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Página inicial da Jon Móveis no celular">
+<meta property="og:image:alt" content="Página inicial da Jon Móveis: móveis planejados com design, qualidade e entrega rápida">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${OG}">
 `);
