@@ -1408,6 +1408,32 @@ html body .elementor-element.elementor-element-5fc613da rect{stroke:#161412!impo
 /* rodapé: horário com o mesmo estilo dos links */
 .sl-rod-contato span{font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)}
 </style>`);
+// ---------- (01/12) FAQ (7c6c04db): fundo preto com brilho dourado (igual à Localização) e todas as respostas abertas ----------
+W('7c6c04db').find('details.e-n-accordion-item').attr('open', '');
+W('7c6c04db').find('summary.e-n-accordion-item-title').attr('aria-expanded', 'true');
+W('7c6c04db').find('.elementor-widget-n-accordion').each((_, el) => {
+  const s = $(el).attr('data-settings');
+  if (s) $(el).attr('data-settings', s.split('"default_state":"all_collapsed"').join('"default_state":"expanded"'));
+});
+$('head').append(`<style id="jm-faq-escuro">
+html body .elementor-element.elementor-element-7c6c04db:not(.elementor-motion-effects-element-type-background){background-color:#0d0c0b!important;
+  background-image:radial-gradient(ellipse 50% 60% at 100% 0%,rgba(201,164,106,.12),transparent 70%),radial-gradient(ellipse 45% 55% at 0% 100%,rgba(201,164,106,.08),transparent 70%)!important}
+html body .elementor-element.elementor-element-41a93c3f .elementor-heading-title{color:#f4efe8!important}
+html body .elementor-element.elementor-element-5ff71d13{border-color:rgba(201,164,106,.35)!important;background:rgba(201,164,106,.06)!important}
+html body .elementor-element.elementor-element-5ff71d13 .elementor-icon-list-text{color:#f4efe8!important}
+html body .elementor-element.elementor-element-5fc613da path{fill:#e2c08f!important}
+html body .elementor-element.elementor-element-5fc613da rect{stroke:#c9a46a!important}
+/* mesmo formato (pílula do título + bloco da resposta), só nas cores escuras com dourado */
+html body .elementor-element.elementor-element-7c6c04db .elementor-widget-n-accordion{box-shadow:0 14px 34px rgba(0,0,0,.4)!important}
+html body .elementor-element.elementor-element-7c6c04db .e-n-accordion-item-title{background-image:linear-gradient(90deg,#2b2723 0%,#1f1c19 100%)!important;border-color:rgba(201,164,106,.3)!important}
+html body .elementor-element.elementor-element-7c6c04db .e-n-accordion-item [role=region]{background-image:linear-gradient(90deg,rgba(43,39,35,.55) 0%,#161412 100%)!important;border:1px solid rgba(201,164,106,.14)}
+html body .elementor-element.elementor-element-7c6c04db .e-n-accordion-item-title-text{color:#f4efe8!important;font-weight:600}
+html body .elementor-element.elementor-element-7c6c04db .elementor-widget-text-editor,html body .elementor-element.elementor-element-7c6c04db .elementor-widget-text-editor *{color:rgba(244,239,232,.74)!important}
+html body .elementor-element.elementor-element-7c6c04db .e-n-accordion-item-title-icon circle{fill:rgba(201,164,106,.14)!important;fill-opacity:1!important}
+html body .elementor-element.elementor-element-7c6c04db .e-n-accordion-item rect{fill:#e2c08f!important}
+/* aberto: o "+" vira "−" (esconde a barra vertical) */
+html body .elementor-element.elementor-element-7c6c04db details[open] .e-n-accordion-item-title-icon rect + rect{opacity:0}
+</style>`);
 let out = $.html().replace(/url\("https:\/\/faiol\.com[^"]*"\)/g, 'url("data:,")');
 // título da página do modelo dentro da configuração do Elementor
 out = out.split('"title":"Faiol%20-%20Faiol%20Construtora"').join('"title":"Jon%20M%C3%B3veis"');
