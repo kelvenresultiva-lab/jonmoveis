@@ -22,6 +22,7 @@ const FUNDO = '#11100e';
   }
   // (01/12) hero do computador passou a usar a foto da cozinha enviada pelo usuário (fotos-catalogo/hero-cozinha-desktop.webp)
   await salva(sharp(path.join(raiz, 'fotos-catalogo', 'hero-cozinha-desktop.webp')), 'hero-cozinha-desktop.webp', 82);
+  await salva(sharp(path.join(raiz, 'fotos-catalogo', 'hero-cozinha-mobile.webp')), 'hero-cozinha-mobile.webp', 80);
   // mosaico de ambientes
   await salva(sharp(F('paineis_05')).resize(760), 'amb-painel.webp');
   await salva(sharp(F('cozinha_01')), 'amb-cozinha.webp');

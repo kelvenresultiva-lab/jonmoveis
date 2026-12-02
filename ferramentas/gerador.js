@@ -738,7 +738,7 @@ $('head').append(`<style id="sl-dif-css">
       </div>`);
 }
 $('head').append(`<style id="sl-hero-noite-css">
-.sl-hero.sl-hero-noite{align-items:flex-start;background:#11100e url("img/jon/hero-quarto.webp") 30% 70%/cover no-repeat}
+.sl-hero.sl-hero-noite{align-items:flex-start;background:#000 url("img/jon/hero-cozinha-mobile.webp") 30% 70%/cover no-repeat} /* (01/12) celular: foto da cozinha enviada pelo usuário (topo preto atrás do texto) */
 .sl-hero.sl-hero-noite::before{background:linear-gradient(180deg,rgba(12,11,10,.9) 0%,rgba(12,11,10,.78) 40%,rgba(12,11,10,.25) 62%,rgba(12,11,10,0) 76%)}
 .sl-hero-noite .sl-hero-in{justify-content:center;padding:150px 4vw 120px}
 .sl-hero-noite .sl-hero-txt{max-width:860px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center}
@@ -751,7 +751,7 @@ $('head').append(`<style id="sl-hero-noite-css">
 .sl-hero-noite .sl-hero-sub{max-width:600px;margin:0 auto;font-size:17px}
 .sl-hero-noite .sl-hero-btns{justify-content:center;margin-top:32px}
 @media (max-width:767px){
-  .sl-hero.sl-hero-noite{align-items:flex-start;background-position:center top}
+  .sl-hero.sl-hero-noite{align-items:flex-start;background-position:center bottom}
   .sl-hero.sl-hero-noite::before{background:linear-gradient(180deg,rgba(12,11,10,.75) 0%,rgba(12,11,10,.5) 45%,rgba(12,11,10,0) 62%)}
   .sl-hero-noite .sl-hero-in{padding:108px 22px 96px}
   .sl-hero-noite .sl-olho-local{display:none}
