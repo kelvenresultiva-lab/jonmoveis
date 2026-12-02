@@ -777,7 +777,7 @@ $('head').append(`<style id="sl-hero-noite-css">
 }
 /* computador/tablet: foto horizontal (pedido em 01/12) e texto à esquerda, sobre a parede escuro */
 @media (min-width:768px){
-  html body .sl-hero.sl-hero-noite{align-items:center;background:#11100e url("img/jon/hero-quarto-desktop.webp") right center/auto 100% no-repeat}
+  html body .sl-hero.sl-hero-noite{align-items:center;background:#0d0c0b url("img/jon/hero-cozinha-desktop.webp") right center/cover no-repeat} /* (01/12) foto da cozinha enviada pelo usuário */
   html body .sl-hero.sl-hero-noite::before{background:linear-gradient(90deg,rgba(12,11,10,.9) 0%,rgba(12,11,10,.72) 30%,rgba(12,11,10,.25) 55%,rgba(12,11,10,0) 72%),linear-gradient(0deg,rgba(12,11,10,.45) 0%,rgba(12,11,10,0) 30%)}
   html body .sl-hero-noite .sl-hero-in{justify-content:flex-start;max-width:1320px;padding:130px 4vw 120px}
   html body .sl-hero-noite .sl-hero-txt{max-width:600px;margin:0;text-align:left;align-items:flex-start}

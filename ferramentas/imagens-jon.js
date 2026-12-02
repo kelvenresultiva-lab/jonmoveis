@@ -20,6 +20,8 @@ const FUNDO = '#11100e';
     await salva(sharp({ create: { width: Wf * 2 + G, height: H, channels: 3, background: FUNDO } })
       .composite([{ input: a, left: 0, top: 0 }, { input: b, left: Wf + G, top: 0 }]), 'hero-quarto-desktop.webp', 78);
   }
+  // (01/12) hero do computador passou a usar a foto da cozinha enviada pelo usuário (fotos-catalogo/hero-cozinha-desktop.webp)
+  await salva(sharp(path.join(raiz, 'fotos-catalogo', 'hero-cozinha-desktop.webp')), 'hero-cozinha-desktop.webp', 82);
   // mosaico de ambientes
   await salva(sharp(F('paineis_05')).resize(760), 'amb-painel.webp');
   await salva(sharp(F('cozinha_01')), 'amb-cozinha.webp');
