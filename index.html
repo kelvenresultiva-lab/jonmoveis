@@ -416,7 +416,9 @@ html body .sl-dq-btn:focus-visible{outline:2px solid #e2c08f;outline-offset:3px}
 @media (min-width:768px){
   html body .sl-hero.sl-hero-noite{align-items:center;background:#0d0c0b url("img/jon/hero-cozinha-desktop.webp") left center/cover no-repeat} /* (01/12) foto da cozinha enviada pelo usuário */
   html body .sl-hero.sl-hero-noite::before{background:linear-gradient(90deg,rgba(12,11,10,.9) 0%,rgba(12,11,10,.72) 30%,rgba(12,11,10,.25) 55%,rgba(12,11,10,0) 72%),linear-gradient(0deg,rgba(12,11,10,.45) 0%,rgba(12,11,10,0) 30%),linear-gradient(180deg,rgba(12,11,10,.82) 0px,rgba(12,11,10,.55) 90px,rgba(12,11,10,0) 210px)} /* faixa de cima mais escura: as luzes do teto não brigam com o menu */
-  html body .sl-hero-noite .sl-hero-in{justify-content:flex-start;max-width:none;padding:130px 4vw 120px 3.5vw} /* (01/12) texto e CTA mais à esquerda, sobre a parede preta */
+  html body .sl-hero-noite .sl-hero-in{justify-content:flex-start;max-width:1680px;padding:130px 4vw 120px} /* (01/12) texto e CTA mais à esquerda (meio-termo pedido pelo usuário) */
+  /* (01/12) cabeçalho nas mesmas bordas do texto da hero: logo alinhado ao texto, mesma largura máxima (1680px) */
+  html body .sl-header .sl-header-in{max-width:1680px;padding:0 4vw}
   html body .sl-hero-noite .sl-hero-txt{max-width:600px;margin:0;text-align:left;align-items:flex-start}
   html body .sl-hero-noite h1{font-size:clamp(30px,3.2vw,48px)}
   html body .sl-hero-noite .sl-hero-linha{margin:26px 0;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.15))}
