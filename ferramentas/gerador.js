@@ -646,7 +646,7 @@ W('621dcdd').removeAttr('id').attr('style', 'display:none!important');
       </div>
       <div class="sl-dif-destaque" aria-hidden="true">
         <span class="sl-dif-pilula"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></b>Nota 5,0 no Google</span>
-        <span class="sl-dif-foto"><span class="sl-dif-foto-corte"><img src="img/jon/dif-fabrica.webp" alt="" width="600" height="580" loading="lazy"></span><em class="sl-dif-marca">JM</em><i>${escudo}</i></span>
+        <span class="sl-dif-foto"><span class="sl-dif-foto-corte"><img src="img/jon/dif-recorte.webp" alt="" width="480" height="665" loading="lazy"></span><em class="sl-dif-marca">JM</em><i>${escudo}</i></span>
       </div>
     </div>
     <ul class="sl-dif-grade">${itens.map(([t, d]) => `
@@ -1286,11 +1286,6 @@ $('head').append('<style id="sl-porque-espaco">html body .elementor-element.elem
 // seções antigas do Elementor que ficavam só escondidas (hero, ambientes e "escolha"): saem do HTML
 for (const id of ['71ee35da', '5acfb064', '621dcdd']) remove(id);
 $('head').append(`<style id="jm-ajustes">
-/* destaque dos diferenciais: foto da fábrica inteira num quadro arredondado (no lugar do recorte) */
-html body .sl-dif-foto::before{display:none}
-html body .sl-dif-foto-corte{clip-path:none;border-radius:20px;overflow:hidden;box-shadow:0 22px 44px rgba(22,20,18,.22)}
-html body .sl-dif-foto img{inset:0;left:0;transform:none;width:100%;height:100%;object-fit:cover}
-@media (max-width:767px){html body .sl-dif-foto-corte{border-radius:16px}html body .sl-dif-foto img{height:100%}}
 /* o degradê dourado é recortado no texto: sem folga em cima, o acento do "Ó" (Jon Móveis) sumia */
 html body .degrade,html body .degrade2{padding-top:.22em}
 .jm-nowrap{white-space:nowrap}
