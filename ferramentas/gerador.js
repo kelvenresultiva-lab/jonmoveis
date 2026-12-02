@@ -1282,6 +1282,115 @@ $('body').append(`<script id="sl-motion-js">
 // (01/12) card do "Veja por que escolher" mais afastado da aba que desce da seção de cima
 $('head').append('<style id="sl-porque-espaco">html body .elementor-element.elementor-element-48c5f8e7 > .e-con-inner{padding-top:130px!important}@media (max-width:767px){html body .elementor-element.elementor-element-48c5f8e7 > .e-con-inner{padding-top:76px!important}}</style>');
 
+// ---------- (01/12) seção "Nossa estrutura" abaixo da Localização (formato da referência enviada) ----------
+// Etiqueta, título em duas linhas com destaque, linha, texto, cartão de endereço, carrossel de fotos que encosta nas bordas,
+// bolinhas e CTA dourado. A seção escura de cima desce uma "aba" curva com a seta, como nas outras divisas do site.
+{
+  const pinIco = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+  const fotos = [
+    ['est-01', 'Vista geral da fábrica da Jon Móveis, com as bancadas de produção'],
+    ['est-02', 'Móveis brancos sendo montados na fábrica'],
+    ['est-03', 'Bancada de montagem na fábrica'],
+    ['est-04', 'Peças de móveis planejados em produção'],
+    ['est-05', 'Painel ripado e chapas prontas para a montagem'],
+    ['est-06', 'Fábrica da Jon Móveis vista do mezanino'],
+    ['est-07', 'Painel estofado de cabeceira em produção'],
+  ];
+  W('3d9f8460').append(`
+  <svg class="jm-loc-aba" viewBox="0 0 220 46" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 -2H0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0H222V-2Z"/><path d="M0 0C52 0 64 4 80 22C94 38 100 44 110 44C120 44 126 38 140 22C156 4 168 0 220 0Z"/></svg>
+  <a class="sl-db-rolar jm-loc-rolar" href="#estrutura" aria-label="Ir para a nossa estrutura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M7 13l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`);
+  W('3d9f8460').after(`
+<section class="jm-est" id="estrutura" aria-labelledby="jm-est-titulo">
+  <div class="jm-est-topo">
+    <p class="jm-est-selo" data-sl-rev>Nossa estrutura</p>
+    <h2 id="jm-est-titulo" data-sl-rev>Por dentro da<br>${D('Jon Móveis')}</h2>
+    <span class="jm-est-linha" aria-hidden="true" data-sl-rev></span>
+    <p class="jm-est-txt" data-sl-rev>Nossa produção é ampla e equipada com <strong>tecnologia de ponta</strong>, com uma equipe capacitada. Atendemos de <strong>segunda a quinta, das 7h às 17h</strong>, e na sexta, das 7h às 16h.</p>
+    <a class="jm-est-end" href="${MAPS}" target="_blank" rel="noopener" data-sl-rev><span class="jm-est-end-ico">${pinIco}</span><span>${END1}<br>${END2}</span></a>
+  </div>
+  <div class="jm-est-trilha" tabindex="0" aria-label="Fotos da fábrica (role para os lados)">${fotos.map(([f, alt]) => `
+    <figure class="jm-est-foto"><img src="img/jon/${f}.webp" alt="${alt}" width="720" height="960" loading="lazy"></figure>`).join('')}
+  </div>
+  <div class="jm-est-pontos" role="tablist" aria-label="Escolher fotos"></div>
+  <div class="jm-est-cta" data-sl-rev><a class="sl-cta" href="${MAPS}" target="_blank" rel="noopener"><span class="sl-cta-txt">Ver a localização</span><span class="sl-cta-ico" aria-hidden="true">${pinIco}</span></a></div>
+</section>`);
+}
+$('head').append(`<style id="jm-est-css">
+/* aba escura que desce da Localização sobre a seção clara, com a seta dentro */
+.jm-loc-aba{position:absolute;left:50%;bottom:-45px;transform:translateX(-50%);width:220px;height:46px;fill:#0d0c0b;display:block;overflow:visible;pointer-events:none;z-index:2}
+html body .jm-loc-rolar{top:auto;bottom:-32px;background:#0d0c0b;color:#e2c08f}
+html body .jm-loc-rolar:hover{background:#c9a46a;color:#161412}
+.jm-est{position:relative;z-index:3;background:#fff;padding:120px 0 90px;font-family:Montserrat,sans-serif;color:#161412;overflow:hidden}
+.jm-est-topo{max-width:760px;margin:0 auto;padding:0 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.jm-est-selo{display:inline-block;margin:0 0 22px;padding:8px 16px;border-radius:8px;background:#f4f2ef;border:1px solid rgba(22,20,18,.12);
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#161412}
+.jm-est h2{margin:0;font-family:"Royal Castle",sans-serif;font-weight:400;text-transform:uppercase;color:#161412;font-size:clamp(30px,3.2vw,46px);line-height:1.12}
+.jm-est-linha{display:block;width:220px;height:1px;margin:26px 0;background:linear-gradient(90deg,rgba(201,164,106,0),#c9a46a,rgba(201,164,106,0))}
+.jm-est-txt{margin:0 0 26px;max-width:560px;font-size:15px;line-height:1.7;color:#4a3f3b}
+.jm-est-txt strong{color:#161412;font-weight:600}
+.jm-est-end{display:inline-flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border-radius:12px;text-align:left;text-decoration:none;
+  background:linear-gradient(135deg,#f4f2ef,#e9e3da);border:1px solid rgba(22,20,18,.1);box-shadow:0 10px 26px rgba(22,20,18,.08);
+  font-size:14px;line-height:1.55;color:#2b2723;transition:transform .25s,box-shadow .25s}
+.jm-est-end:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,20,18,.12)}
+.jm-est-end-ico{flex:0 0 44px;width:44px;height:44px;border-radius:9px;background:linear-gradient(180deg,#2b2723,#161412);color:#e2c08f;display:flex;align-items:center;justify-content:center}
+.jm-est-end-ico svg{width:22px;height:22px}
+/* carrossel: fotos em retrato, encostando nas bordas da tela */
+.jm-est-trilha{display:flex;gap:10px;margin-top:56px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.jm-est-trilha::-webkit-scrollbar{display:none}
+.jm-est-trilha:focus-visible{outline:2px solid #c9a46a;outline-offset:-2px}
+.jm-est-foto{flex:0 0 calc((100% - 30px) / 4.25);margin:0;aspect-ratio:3 / 4;max-height:560px;border-radius:10px;overflow:hidden;scroll-snap-align:start;background:#ece8e2}
+.jm-est-foto:first-child{border-top-left-radius:0;border-bottom-left-radius:0}
+.jm-est-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.jm-est-foto:hover img{transform:scale(1.04)}
+.jm-est-pontos{display:flex;justify-content:center;gap:7px;margin:26px 0 0}
+.jm-est-pontos button{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:rgba(22,20,18,.22);cursor:pointer;transition:width .3s,background .3s}
+.jm-est-pontos button[aria-selected="true"]{width:22px;background:#b8925a}
+.jm-est-cta{display:flex;justify-content:center;margin-top:34px}
+@media (max-width:1024px){.jm-est-foto{flex-basis:calc((100% - 20px) / 2.6)}}
+@media (max-width:767px){
+  .jm-loc-aba{width:170px;height:36px;bottom:-35px}
+  html body .jm-loc-rolar{bottom:-24px}
+  .jm-est{padding:90px 0 70px}
+  .jm-est-topo{padding:0 20px}
+  .jm-est-txt{font-size:14px}
+  .jm-est-end{padding:12px 16px 12px 12px;font-size:13px;gap:12px}
+  .jm-est-end-ico{flex-basis:40px;width:40px;height:40px}
+  .jm-est-trilha{margin-top:40px;gap:8px;scroll-padding:0 20px;padding:0 20px}
+  .jm-est-foto{flex-basis:76%}
+  .jm-est-foto:first-child{border-radius:10px}
+}
+</style>`);
+$('body').append(`<script id="jm-est-js">
+(() => {
+  const trilha = document.querySelector('.jm-est-trilha'), pontos = document.querySelector('.jm-est-pontos');
+  if (!trilha || !pontos) return;
+  const fotos = [...trilha.children];
+  let paginas = 1, atual = 0;
+  const passo = () => fotos[1] ? fotos[1].offsetLeft - fotos[0].offsetLeft : trilha.clientWidth;
+  const monta = () => {
+    const porTela = Math.max(1, Math.floor(trilha.clientWidth / passo() + .15));
+    paginas = Math.max(1, fotos.length - porTela + 1);
+    pontos.innerHTML = Array.from({ length: paginas }, (_, i) => '<button type="button" role="tab" aria-label="Foto ' + (i + 1) + '"></button>').join('');
+    pontos.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { ir(i); pausa(); }));
+    marca();
+  };
+  const marca = () => {
+    atual = Math.min(paginas - 1, Math.round(trilha.scrollLeft / passo()));
+    pontos.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === atual)));
+  };
+  const ir = i => trilha.scrollTo({ left: i * passo() });
+  let timer, parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gira = () => { clearInterval(timer); if (!parado) timer = setInterval(() => ir(atual + 1 >= paginas ? 0 : atual + 1), 4500); };
+  const pausa = () => { parado = true; clearInterval(timer); };
+  trilha.addEventListener('scroll', () => requestAnimationFrame(marca), { passive: true });
+  trilha.addEventListener('pointerdown', pausa);
+  trilha.addEventListener('mouseenter', () => clearInterval(timer));
+  trilha.addEventListener('mouseleave', gira);
+  addEventListener('resize', monta);
+  monta(); gira();
+})();
+</script>`);
+
 // ================= Jon Móveis (01/12): ajustes de layout e limpeza =================
 // seções antigas do Elementor que ficavam só escondidas (hero, ambientes e "escolha"): saem do HTML
 for (const id of ['71ee35da', '5acfb064', '621dcdd']) remove(id);

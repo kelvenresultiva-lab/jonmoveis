@@ -34,3 +34,16 @@ const FUNDO = '#11100e';
   fs.writeFileSync(path.join(OUT, 'icone.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="10" fill="#161412"/><g transform="translate(4 4)" fill="#d9b27c"><path d="M3 3h28v6H9v22H3z"/><rect x="12" y="12" width="25" height="25" fill="none" stroke="#d9b27c" stroke-width="3"/><rect x="17" y="17" width="15" height="15" opacity=".55"/></g></svg>');
   console.log('icone.svg');
 })();
+
+// (01/12) carrossel "Nossa estrutura" (abaixo da Localização): fotos da fábrica em retrato 3:4
+// (a fabrica_03 é print de status: corta o adesivo de cima e o relógio de baixo; a fabrica_02 fica de fora, é quase só tela de status)
+(async () => {
+  const fs2 = [['fabrica_03', { left: 68, top: 300, width: 765, height: 1020 }], ['fabrica_04'], ['fabrica_07'], ['fabrica_08'], ['fabrica_09'], ['fabrica_10'], ['fabrica_06']];
+  for (let i = 0; i < fs2.length; i++) {
+    const [nome, corte] = fs2[i];
+    let img = sharp(F(nome));
+    if (corte) img = img.extract(corte);
+    await img.resize(720, 960, { fit: 'cover' }).webp({ quality: 78 }).toFile(path.join(OUT, `est-${String(i + 1).padStart(2, '0')}.webp`));
+  }
+  console.log('est-01..07.webp');
+})();
