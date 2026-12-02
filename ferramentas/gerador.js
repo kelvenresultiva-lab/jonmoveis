@@ -1424,6 +1424,8 @@ html body .elementor-element.elementor-element-7c6c04db .elementor-widget-text-e
 html body .elementor-element.elementor-element-7c6c04db .elementor-widget-text-editor strong{color:#161412!important}
 html body .elementor-element.elementor-element-7c6c04db .elementor-widget-text-editor a{color:#8a6a3c!important;font-weight:600}
 </style>`);
+// (02/12) rodapé da hero (base curva + seta) removido a pedido do usuário
+$('.sl-hero-base, .sl-hero-rolar').remove();
 let out = $.html().replace(/url\("https:\/\/faiol\.com[^"]*"\)/g, 'url("data:,")');
 // título da página do modelo dentro da configuração do Elementor
 out = out.split('"title":"Faiol%20-%20Faiol%20Construtora"').join('"title":"Jon%20M%C3%B3veis"');
