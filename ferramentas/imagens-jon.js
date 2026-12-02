@@ -24,10 +24,12 @@ const FUNDO = '#11100e';
   await salva(sharp(path.join(raiz, 'fotos-catalogo', 'hero-cozinha-desktop.webp')), 'hero-cozinha-desktop.webp', 82);
   await salva(sharp(path.join(raiz, 'fotos-catalogo', 'hero-cozinha-mobile.webp')), 'hero-cozinha-mobile.webp', 80);
   // mosaico de ambientes
-  await salva(sharp(F('paineis_05')).resize(760), 'amb-painel.webp');
-  await salva(sharp(F('cozinha_01')), 'amb-cozinha.webp');
-  await salva(sharp(F('closet_04')).resize(700), 'amb-closet.webp');
-  await salva(sharp(F('quarto-rock_05')).resize(1000), 'amb-quarto.webp');
+  // (01/12) fotos novas enviadas pelo usuário (mesmos ambientes, versões melhores)
+  const N = n => path.join(raiz, 'fotos-catalogo', n + '-novo.webp');
+  await salva(sharp(N('amb-painel')).resize(760), 'amb-painel.webp');
+  await salva(sharp(N('amb-cozinha')).resize(1152), 'amb-cozinha.webp');
+  await salva(sharp(N('amb-closet')).resize(700), 'amb-closet.webp');
+  await salva(sharp(N('amb-quarto')).resize(1000), 'amb-quarto.webp');
   // carrossel de projetos (cards em retrato)
   const dq = { 'dq-quarto-casal': 'quarto-casal_03', 'dq-cozinha-tv': 'lourdes_02', 'dq-painel': 'paineis_02', 'dq-adega': 'closet_02',
     'dq-cozinha': 'eldorado_08', 'dq-quarto-rock': 'quarto-rock_02', 'dq-closet': 'closet_05', 'dq-banheiro': 'eldorado_04' };
